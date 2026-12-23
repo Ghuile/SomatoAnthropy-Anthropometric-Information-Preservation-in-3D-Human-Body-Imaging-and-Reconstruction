@@ -1,0 +1,68 @@
+{
+  "archive": "SomatoAnthropy_Aggregates.zip",
+  "bytes": 136640,
+  "members": {
+    "ACCESS.md": {
+      "bytes": 1860,
+      "sha256": "3b728eb1a5e91ef516ef7a1e0eb29a806ec17a37e60503eb7b40dfa10e5ca453"
+    },
+    "CITATION.cff": {
+      "bytes": 420,
+      "sha256": "dac705befc39c43b8a8f68859484eb4a030c69b64ddb87bca3db5b5b98ac73da"
+    },
+    "DICTIONARY.md": {
+      "bytes": 3527,
+      "sha256": "de348d9e01892fd38fa4d36449c6fa50324ad9d936ec2d22e7328738a2b553a5"
+    },
+    "MANIFEST.sha256": {
+      "bytes": 1101,
+      "sha256": "ba8c8b679089c4df4e846fd7a9f98a0c38e58acb1375dfd5393abc49bf903b48"
+    },
+    "README.md": {
+      "bytes": 6085,
+      "sha256": "85443e0685fe9d44180df830a71653f30a2e6fafc36bc0210afb3e2e6d46b680"
+    },
+    "TERMS.md": {
+      "bytes": 2030,
+      "sha256": "875e594fa7300a58de5edc4baae0ac9ccb405bbf9f5d43460128407a086c122c"
+    },
+    "coverage.csv": {
+      "bytes": 6387,
+      "sha256": "6d5d20d3b53b9db2c6f54de440bf86fa45440c9a72e92f1782ba1e092de3db3a"
+    },
+    "display_rows.csv": {
+      "bytes": 298868,
+      "sha256": "eebb87c296231dd2138fb0e392091347565130854d99ed131237e8de0e79b2d2"
+    },
+    "displays.csv": {
+      "bytes": 7401,
+      "sha256": "432b336b23faffffc9639243b294f08848fe61770c45f3d5235fb803f915bab3"
+    },
+    "effects.csv": {
+      "bytes": 191,
+      "sha256": "6b6241ac8ca9e923730d3ca772247cc791f1fdd0f6255251d51e7dc5b13c06af"
+    },
+    "methods.csv": {
+      "bytes": 1007,
+      "sha256": "05ac0f533beff098ee7984a22c844e840e89fef0219079fc7bfcc3043542edb7"
+    },
+    "provenance.csv": {
+      "bytes": 369,
+      "sha256": "c620994a6c11e6544f047957611100280ea21ad7a16c3546e76a46ad5f076864"
+    },
+    "results.csv": {
+      "bytes": 1154870,
+      "sha256": "35238ace9919d376c6da187f5d5a38843a797e23b1046db7ce1706b8cbe5233d"
+    },
+    "schema.json": {
+      "bytes": 1840,
+      "sha256": "ccec92c3865742366529e325e756a547c12281c08631d0f6696f086fd6b7560b"
+    },
+    "table_rows.csv": {
+      "bytes": 49533,
+      "sha256": "6496874c108eae812c77061b589c5913a9a6e58ce7e711cc66b1bf2f68e277d4"
+    }
+  },
+  "sha256": "a60fb1807099a7f5a34a2c5db61d87e9ab9ebecaba1139923c061ccc1b93e61e",
+  "version": "0.3.0"
+}

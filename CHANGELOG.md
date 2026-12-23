@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+Adds the version-matched aggregate reader, an invented geometry example, linked analysis functions and licensed-input adapters. The current workflow runs the invented test suite. Historical result archives and their builders remain outside the versioned software package. See [licence scope](docs/licensing.md) for project and third-party terms.
+
 ## 0.2.1 — 19 October 2026
 
 Corrects the v0.2.0 archive/tag provenance record, fixes supplementary renderer

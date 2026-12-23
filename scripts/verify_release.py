@@ -24,10 +24,27 @@ TEXT_EXTENSIONS = {
     ".yml",
     ".yaml",
 }
+APPROVED_MARKDOWN = {
+    "CHANGELOG.md",
+    "NOMO_measurement_protocols.md",
+    "README.md",
+    "REGISTER.md",
+    "acquisition.md",
+    "audit-update.md",
+    "ci-manifest-repair.md",
+    "claim-pipelines.md",
+    "data-dictionary.md",
+    "datasets.md",
+    "huggingface-package.md",
+    "licensing.md",
+    "methods.md",
+    "provenance.md",
+    "release-v0.2.1.md",
+    "reproducibility.md",
+    "revised_methods.md",
+    "third_party.md",
+}
 FORBIDDEN_COMPONENTS = {
-    "agents.md",
-    ".codex",
-    ".chatgpt",
     ".env",
     ".aws",
     "correspondence",
@@ -71,6 +88,15 @@ def scan(name: str, payload: bytes) -> None:
     p = Path(name)
     if (
         any(x.lower() in FORBIDDEN_COMPONENTS for x in p.parts)
+        or any(
+            x.startswith(".") and x not in {".github", ".gitattributes", ".gitignore"}
+            for x in p.parts
+        )
+        or (
+            p.suffix.lower() == ".md"
+            and p.name not in APPROVED_MARKDOWN
+            and not p.name.endswith("_Report.md")
+        )
         or p.suffix.lower() in FORBIDDEN_EXTENSIONS
     ):
         raise ValueError("UNPERMITTED_RELEASE_PATH:" + name)

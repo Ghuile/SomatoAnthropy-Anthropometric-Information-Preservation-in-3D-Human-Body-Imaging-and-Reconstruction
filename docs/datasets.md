@@ -1,5 +1,7 @@
 # Dataset interfaces and data engineering
 
+See the [access requirements](acquisition.md) and [NOMO protocol note](NOMO_measurement_protocols.md) before use.
+
 The release retains the data processing that determines the scientific result.
 It excludes acquisition credentials, migration utilities and participant ledgers.
 Obtain data from each provider under its applicable terms; this repository grants
@@ -21,7 +23,7 @@ All seven geometric branches are implemented in `experiments/e1/inputs.py`.
 LOD and alignment metadata. `canonical_mesh` handles the saved canonical unit
 convention. Records must declare `dataset`, `surface_eligible`, `lod`, `unit`,
 `fitted_mesh` and the family-specific source keys consumed by these functions.
-An ineligible source surface raises an error; it is not replaced or imputed.
+An ineligible source surface raises an error.
 
 `workflow.RecordStore` resolves explicit local paths, rejects root escapes and
 verifies SHA-256. When its `input_pins` mapping is nonempty, every consumed input
@@ -46,8 +48,8 @@ their coded cause; missing targets, age or source category are not assigned.
 The historical cohorts are fixed inputs, not outputs of a fresh random selection.
 No original participant manifests, model parameters, meshes, topology assets,
 atlases or masks are distributed. Unit and axis conversion tests use invented
-triangles; identity and missingness tests use invented records. Source hashes
-and retained definitions are listed in `source_manifest.json`.
+triangles; identity and missingness tests use invented records. The full repository
+retains the historical source catalogue in `docs/source_manifest.json`.
 
 ## Historical cohort and candidate selection
 

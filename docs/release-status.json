@@ -1,19 +1,31 @@
 {
-  "github_visibility": "public",
-  "versioned_release": "v0.2.1",
-  "zenodo_status": "deferred by the author on 19 October 2026",
-  "zenodo_archive_uploaded": false,
-  "zenodo_published": false,
-  "doi_status": "reserved in a private draft; unregistered",
-  "reserved_doi": "10.5281/zenodo.23464423",
-  "historical_release_note": "The v0.2.0 archive exactly matches 5c1553b but its tag was observed at c0cd215. It is superseded; its archive and tag are preserved. The old reserved DOI is not registered.",
-  "huggingface_visibility": "public",
-  "public_visibility_authorised": "Explicit author instruction, 19 October 2026",
-  "huggingface_url": "https://huggingface.co/datasets/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3DHumanBody-Imaging-and-Reconstruction",
-  "historical_status_note": "Earlier private-preparation receipts remain historical; no participant records or model binaries were added for the visibility change.",
-  "release_commit_resolution": "git rev-parse v0.2.1^{commit}",
-  "previous_release_audit": "docs/v0.2.0-provenance-audit.json",
-  "data_release_tag": "v0.2.1",
-  "data_release_package": "releases/v0.2.1",
-  "release_binding": "The published release receipt binds full software/data commits and archive checksums; tag creation follows successful CI."
+  "version": "0.3.0",
+  "software_archive": "SomatoAnthropy_Reproducibility.zip",
+  "aggregate_archive": "SomatoAnthropy_Aggregates.zip",
+  "aggregate_binding": "src/somatoanthropy/revision/binding.json",
+  "licence_scope": "docs/licensing.md",
+  "software_licence": "MIT",
+  "project_documentation_licence": "CC-BY-4.0",
+  "ci_scope": "Installed software and invented fixtures",
+  "historical_status": {
+    "v0.2.1": {
+      "github_visibility": "public",
+      "versioned_release": "v0.2.1",
+      "zenodo_status": "deferred by the author on 19 October 2026",
+      "zenodo_archive_uploaded": false,
+      "zenodo_published": false,
+      "doi_status": "reserved in a private draft; unregistered",
+      "reserved_doi": "10.5281/zenodo.23464423",
+      "historical_release_note": "The v0.2.0 archive exactly matches 5c1553b but its tag was observed at c0cd215. It is superseded; its archive and tag are preserved. The old reserved DOI is not registered.",
+      "huggingface_visibility": "public",
+      "public_visibility_authorised": "Explicit author instruction, 19 October 2026",
+      "huggingface_url": "https://huggingface.co/datasets/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3DHumanBody-Imaging-and-Reconstruction",
+      "historical_status_note": "Earlier private-preparation receipts remain historical; no participant records or model binaries were added for the visibility change.",
+      "release_commit_resolution": "git rev-parse v0.2.1^{commit}",
+      "previous_release_audit": "docs/v0.2.0-provenance-audit.json",
+      "data_release_tag": "v0.2.1",
+      "data_release_package": "releases/v0.2.1",
+      "release_binding": "The published release receipt binds full software/data commits and archive checksums; tag creation follows successful CI."
+    }
+  }
 }

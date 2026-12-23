@@ -246,7 +246,7 @@ Sorted dataset-local identities are independent bootstrap clusters. All dependen
 
 ## 23. Physical, anatomical and reference limitations
 
-Independent physiological BF, physical waist and clinical stature are absent. Digital Y extent and waist sites are off-protocol RFM inputs. Engineering scale is recorded but physical calibration is unqualified. NOMO source-release categories do not supply complete age/protocol eligibility and no demographic coding is invented. Source-pathway dependence, historical morphology restrictions, articulation/corrective geometry changes and unknown cross-resource donor overlap limit external validity. Numerical reproducibility and AI checks do not establish scientific acceptance or novelty.
+Independent physiological BF, physical waist and clinical stature are absent. Digital Y extent and waist sites are off-protocol RFM inputs. Engineering scale is recorded but physical calibration is unqualified. NOMO source-release categories do not supply complete age/protocol eligibility and no demographic coding is invented. Source-pathway dependence, historical morphology restrictions, articulation/corrective geometry changes and unknown cross-resource donor overlap limit external validity. Reproducing the calculations and passing automated checks do not establish scientific acceptance or novelty.
 
 ## 24. Synthetic data implications
 

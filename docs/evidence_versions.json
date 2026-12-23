@@ -30,7 +30,7 @@
   {
     "id": "E2",
     "path": "EXP-E2/e2-20261018-01/report03/E2_Anthropometric_Measurement_Preservation_Report.md",
-    "sha256": "a7a9700d555b291885600c9e036a45cccfd72dea204132415394c9a99fdf2437",
+    "sha256": "2d4ad6f3ca3bbac8e5b3ef03cb7ca513787304efcad3fa1fb7b10554ade0a0b3",
     "original_sha256": "f20454b23410b92fc4246201bf41d723e27d11661ae3da8b1e70fd6b42609efa",
     "release_kind": "participant-free abridged scientific excerpts",
     "omitted_sections": [
@@ -137,7 +137,7 @@
   {
     "id": "S2",
     "path": "EXP-E5-S2/e5s2-20261019-01/publication-final/E5S2_Cross_Representation_Synthetic_BF_Label_Reliability_Report.md",
-    "sha256": "a7029a5b1661b00115324c544ab2f0752100b2329fb4f5653bfc2b155f82ceec",
+    "sha256": "757a6849672a2151cd121cab068c7b9acd6272f87b29d4369207c37b61abbc0e",
     "original_sha256": "502259f0280ae25de2052dbeb834e9ec5634baa57bd1cab018d34b0e169c0f8d",
     "release_kind": "participant-free abridged scientific excerpts",
     "omitted_sections": [

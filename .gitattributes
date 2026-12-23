@@ -1,3 +1,11 @@
 * text=auto eol=lf
 *.png binary
 third_party/*.txt -text
+
+# Historical evidence belongs to the pinned editions. The full-tree manifest
+# does not describe a filtered Git archive. Use the versioned software ZIP.
+/results export-ignore
+/results/** export-ignore
+/supplementary export-ignore
+/supplementary/** export-ignore
+/MANIFEST.sha256 export-ignore

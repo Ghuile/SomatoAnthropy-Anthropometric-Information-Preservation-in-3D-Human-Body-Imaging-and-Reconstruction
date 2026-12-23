@@ -299,7 +299,7 @@ supplement also contains saved contours/profiles from two separately hosted
 generated model surfaces outside evaluation cohorts. No meshes are packaged. Reproduction of fitting requires
 separately authorised inputs and is outside this package.
 """.encode()
-    citation = yaml.safe_load((root / "CITATION.cff").read_text("utf-8"))
+    citation = yaml.safe_load((root / "docs/history/v0.2.1/CITATION.cff").read_text("utf-8"))
     citation.update(
         type="dataset",
         version=f"{citation['version']}-companion.{commit[:12]}",

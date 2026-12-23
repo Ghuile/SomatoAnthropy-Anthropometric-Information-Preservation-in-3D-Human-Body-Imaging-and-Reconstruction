@@ -192,7 +192,7 @@ The alternate midpoint proxy has poor source-CAESAR extraction coverage: 1/150 v
 
 ## 14. Failures, missingness and review coverage
 
-E2-T8 retains extraction reasons, source/MHR availability, methods and poses. No imputation occurred. Figure E2-8 shows source/fitted coverage. Anatomically unreviewed sites are kept in the engineering panel with explicit status. A failed contour is distinct from a valid fallback, an unknown anatomical site, an unavailable external protocol and a historically absent source baseline. The 24 waist-case selection manifest and height/crossover selection manifest identify exact protected participants and reproducible ranks. New independent human/expert reviews and inter-rater agreement are **not available**; rendering does not substitute for them. Any subsequent agent-assisted observations must be separately recorded and are not expert validation.
+E2-T8 retains extraction reasons, source/MHR availability, methods and poses. No imputation occurred. Figure E2-8 shows source/fitted coverage. Anatomically unreviewed sites are kept in the engineering panel with explicit status. A failed contour is distinct from a valid fallback, an unknown anatomical site, an unavailable external protocol and a historically absent source baseline. The 24 waist-case selection manifest and height/crossover selection manifest identify exact protected participants and reproducible ranks. New independent human/expert reviews and inter-rater agreement are **not available**; rendering does not substitute for them. Record subsequent visual observations separately. They do not constitute expert validation.
 
 ## 15. Scientific interpretation of the hypotheses
 

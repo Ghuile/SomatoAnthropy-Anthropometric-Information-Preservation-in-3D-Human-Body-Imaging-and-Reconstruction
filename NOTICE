@@ -1,11 +1,22 @@
-SomatoAnthropy reviewer repository
-Project-owned software, scripts, tests, software configuration and CI: MIT.
-Project-owned research documentation, aggregate tables and original illustrations: CC BY 4.0.
-See LICENSES/ and docs/licensing.md for scope. The author authorised this split on 19 October 2026.
+SomatoAnthropy 0.3.0
 Copyright (c) 2026 Vasileios Nikolaou, Daqing Chen and Perry Xiao.
-Citation is requested in CITATION.cff and is not an extra MIT licence condition.
-Historical v0.2.0 CC BY 4.0 permissions remain available; its tag and archive are unchanged.
-Third-party MHR and clad-body material retains the Apache-2.0 notices in third_party/.
-Template-derived illustrations retain the MHR asset notice.
-The project licences do not relicense source datasets, participant geometry or external assets.
-Participant records, model binaries, private correspondence and private ledgers are excluded.
+
+The MIT License applies to project-owned software, tests, example programs,
+configuration and workflow code. Preserve the copyright and permission notices
+in LICENSE and LICENSES/MIT.txt. Citation is appreciated and is not an extra
+condition of the MIT License.
+
+CC BY 4.0 applies to project-owned documentation, original illustrations,
+schemas and invented example data. The companion data terms identify the
+scope for original statistical summaries. Credit the authors and source,
+link https://creativecommons.org/licenses/by/4.0/ and identify changes.
+See LICENSES/CC-BY-4.0.txt. Both project licences allow commercial reuse of
+the material they cover. Existing grants for earlier versions remain intact.
+
+Each grant applies only to rights held by the project. MHR code, MHR assets
+and clad-body material retain their separate notices in third_party/. MHR
+control metadata and template-derived illustrations retain the applicable
+upstream terms. The project grants exclude provider datasets, measurements,
+meshes, fitted parameters, model weights and restricted or recoverable
+individual outcomes. Research-only restrictions on licensed inputs or derived
+material continue to apply wherever required by their own agreements.

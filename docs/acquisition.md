@@ -1,0 +1,12 @@
+# Inputs and permissions
+
+Each third-party dataset, model and other upstream asset remains subject to its provider’s user agreement and licence. Obtain the required assets directly from the provider and complete any required registration or acceptance before use. The study’s processing of research assets was covered by London South Bank University’s existing research clearance for research purposes. That clearance does not grant access to third-party assets or replace the terms governing your own use.
+
+The numerical reader needs only the paired aggregate package. Install the matching software separately. Keep private inputs and generated results outside both projects.
+
+- [NOMO v3](https://doi.org/10.5281/zenodo.5172126) supplies the linked SMPL-NICP and CAESAR-NICP registrations under the provider terms. See the [measurement protocol note](NOMO_measurement_protocols.md). Within-person pairing is essential. A common physical scan and independent reference measurements cannot be inferred from matched identifiers.
+- [Meta MHR](https://github.com/facebookresearch/MHR/tree/4998cec385b1aaa07abdefba71bfba2f83c7db32) requires separately obtained code, rig runtime, model and corrective assets. Check the version-specific notices in `third_party` and pins in `configs/model_hashes.json`. Use [clad-body](https://github.com/datar-psa/clad-body/tree/a2140a74555a6382e1712ec1a5d8dc939b59e655) with `configs/clad_body_hashes.json` for the reported upstream B1 comparator. A section at its nominal height alone does not implement that package.
+- The [dataset interfaces](datasets.md) link MPII Human Shape, UCSC Body Models, HIT, FAUST, D-FAUST, HBW and NHANES. The provider’s terms apply separately. Survey conditioning has no observed source surface. A study-specific roster, ordered transformations, authorised support and matching analysis configuration are additional requirements for historical replication.
+- Where software or a service cannot supply an input, obtain the relevant material and any necessary authorisation from its custodian. There is no automatic right to a matched roster, proprietary asset or saved fit. The empirical lookup and invented examples remain usable without these resources.
+
+Use `python scripts/licensed_pipeline.py check` to list baseline prerequisites. With the empty example the reported ready value is false. Do not substitute example identifiers, release paths or rounded estimates for local records. Consult [revised methods](revised_methods.md) before configuring a private job.
