@@ -1,0 +1,17 @@
+{
+  "origin": "invented", "table": "6", "unit": "mm", "design": "early-delayed", "total": 440,
+  "groups": [
+    {"paths":[
+      {"path":"SMPL","ref":"40","NINE":{"early":"42","delayed":"33"},"SCALE":{"early":"45","delayed":"44"}},
+      {"path":"CAESAR","ref":"20","NINE":{"early":"16","delayed":"18"},"SCALE":{"early":"21","delayed":"15"}}
+    ]},
+    {"paths":[
+      {"path":"SMPL","ref":"41","NINE":{"early":"38","delayed":"48"},"SCALE":{"early":"39","delayed":"46"}},
+      {"path":"CAESAR","ref":"21","NINE":{"early":"14","delayed":"18"},"SCALE":{"early":"25","delayed":"24"}}
+    ]},
+    {"paths":[
+      {"path":"SMPL","ref":"42","NINE":{"early":"44","delayed":"47"},"SCALE":{"early":"39","delayed":"38"}},
+      {"path":"CAESAR","ref":"22","NINE":{"early":"24","delayed":"20"},"SCALE":{"early":"27","delayed":"27"}}
+    ]}
+  ]
+}

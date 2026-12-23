@@ -1,0 +1,17 @@
+{
+  "origin": "invented", "table": "14", "unit": "cm", "design": "F0-F3", "total": null,
+  "groups": [
+    {"paths":[
+      {"path":"SMPL","group":"fallback","ref0":"10","ref3":"15","T90":{"offset":"9","P0":"15","P3":"15"},"fitted":{"offset":"11","P0":"9","P3":"14"}},
+      {"path":"CAESAR","group":"fallback","ref0":"21","ref3":"21","T90":{"offset":"23","P0":"16","P3":"16"},"fitted":{"offset":"24","P0":"23","P3":"28"}}
+    ]},
+    {"paths":[
+      {"path":"SMPL","group":"profile","ref0":"12","ref3":"12","T90":{"offset":"10","P0":"13","P3":"13"},"fitted":{"offset":"11","P0":"10","P3":"16"}},
+      {"path":"CAESAR","group":"fallback","ref0":"22","ref3":"22","T90":{"offset":"25","P0":"20","P3":"20"},"fitted":{"offset":"23","P0":"25","P3":"25"}}
+    ]},
+    {"paths":[
+      {"path":"SMPL","group":"profile","ref0":"13","ref3":"13","T90":{"offset":"17","P0":"12","P3":"12"},"fitted":{"offset":"14","P0":"18","P3":"17"}},
+      {"path":"CAESAR","group":"fallback","ref0":"23","ref3":"23","T90":{"offset":"24","P0":"19","P3":"19"},"fitted":{"offset":"21","P0":"20","P3":"23"}}
+    ]}
+  ]
+}

@@ -9,3 +9,6 @@ third_party/*.txt -text
 /supplementary export-ignore
 /supplementary/** export-ignore
 /MANIFEST.sha256 export-ignore
+
+# Preserve the exact mixed line endings authenticated by the methods manifest.
+/methods/v0.4.0/** -text

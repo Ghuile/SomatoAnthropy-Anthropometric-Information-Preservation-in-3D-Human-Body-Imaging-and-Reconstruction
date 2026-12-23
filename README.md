@@ -2,6 +2,26 @@
 
 **Preservation of Digital Anthropometric Information in 3D Human Body Reconstruction**
 
+## Companion edition v0.4.0
+
+In 146 participants, regional adjustment reduced mean fitted surface distance by 0.54 mm on SMPL-NICP and 0.53 mm on CAESAR-NICP relative to global scaling. After transfer to the arms-out pose, mean cross-path disagreement increased by 3.27 mm (exploratory 95% interval 2.51 to 4.15 mm). The [evidence guide](https://huggingface.co/datasets/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3DHumanBody-Imaging-and-Reconstruction/blob/v0.4.0/evidence/v0.4.0/README.md) traces this Table 3 result, the Table 6 schedule changes and the Table 14 waist comparison. The [methods guide](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/blob/v0.4.0/methods/v0.4.0/README.md) gives three invented examples and checks on rounded aggregate values.
+
+Download [software_addendum.zip](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/releases/download/v0.4.0/software_addendum.zip) and [data_addendum.zip](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/releases/download/v0.4.0/data_addendum.zip) from the [v0.4.0 release](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/releases/tag/v0.4.0). **Keep the original [SomatoAnthropy_Aggregates.zip](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/releases/download/v0.3.1.post1/SomatoAnthropy_Aggregates.zip) intact.** This is the 0.3.1 archive. The [reader wheel](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/releases/download/v0.3.1.post1/somatoanthropy-0.3.1.post1-py3-none-any.whl) and [source ZIP](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/releases/download/v0.3.1.post1/SomatoAnthropy_Reproducibility.zip) remain at 0.3.1.post1. Match the names, lengths and SHA-256 digests to [PAIR.csv](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/blob/v0.4.0/checksums/v0.4.0/PAIR.csv) before running code. The automatically generated source archives contain a different selection of files.
+
+Extract the software addition to an empty directory called methods and the data addition to evidence. Keep the original software_addendum.zip as well. With Python 3.11, run these commands from the directory containing the two folders and ZIPs.
+
+~~~text
+python -I -B -S methods/somato_methods.py fixture 6
+python -I -B -S methods/somato_methods.py aggregate 6 --data SomatoAnthropy_Aggregates.zip
+python -I -B -S evidence/validate.py --data SomatoAnthropy_Aggregates.zip --software software_addendum.zip --key FST-W8S-00195
+~~~
+
+The invented SMPL interaction is −3 mm. For Table 6, the rounded study levels give −6.266 mm and the stored interaction is −6.265 mm. The difference is consistent with rounding. The independent_check field describes the study check. Individual records and ordered draws remain restricted, so these public commands do not recalculate intervals.
+
+See the [software terms](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/blob/v0.4.0/methods/v0.4.0/TERMS.md) and [data terms](https://huggingface.co/datasets/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3DHumanBody-Imaging-and-Reconstruction/blob/v0.4.0/evidence/v0.4.0/TERMS.md). Cite the companion edition and the original versions used.
+
+## Original reader and numerical package
+
 Version 0.3.1.post1 provides a reader for published aggregate results, executable checks on invented inputs and analysis components for separately authorised data. The reader can verify stored estimates and trace their sources. Repeating the participant analyses requires additional inputs. See [the capability table](docs/capabilities.csv) for the limits of each route.
 
 ## Choose the files

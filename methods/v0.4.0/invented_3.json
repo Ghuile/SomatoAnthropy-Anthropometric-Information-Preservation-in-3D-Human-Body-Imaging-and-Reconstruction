@@ -1,0 +1,26 @@
+{
+  "origin": "invented", "table": "3", "unit": "mm", "design": "delayed", "total": 440,
+  "groups": [
+    {
+      "paths": [
+        {"path":"SMPL","surface":{"LOCK":"9","SCALE":"4","NINE":"1"},"ref":"10","fitted":{"LOCK":"16","SCALE":"14","NINE":"8"},"t90":{"LOCK":"17","SCALE":"7","NINE":"6"}},
+        {"path":"CAESAR","surface":{"LOCK":"6","SCALE":"1","NINE":"5"},"ref":"20","fitted":{"LOCK":"15","SCALE":"18","NINE":"23"},"t90":{"LOCK":"11","SCALE":"17","NINE":"22"}}
+      ],
+      "floor_mean_square_mm2":{"LOCK":"1","SCALE":"4","NINE":"25"}
+    },
+    {
+      "paths": [
+        {"path":"SMPL","surface":{"LOCK":"8","SCALE":"3","NINE":"5"},"ref":"11","fitted":{"LOCK":"20","SCALE":"6","NINE":"13"},"t90":{"LOCK":"1","SCALE":"12","NINE":"10"}},
+        {"path":"CAESAR","surface":{"LOCK":"4","SCALE":"2","NINE":"1"},"ref":"21","fitted":{"LOCK":"28","SCALE":"20","NINE":"23"},"t90":{"LOCK":"10","SCALE":"19","NINE":"18"}}
+      ],
+      "floor_mean_square_mm2":{"LOCK":"9","SCALE":"16","NINE":"9"}
+    },
+    {
+      "paths": [
+        {"path":"SMPL","surface":{"LOCK":"9","SCALE":"7","NINE":"2"},"ref":"12","fitted":{"LOCK":"5","SCALE":"16","NINE":"9"},"t90":{"LOCK":"21","SCALE":"11","NINE":"8"}},
+        {"path":"CAESAR","surface":{"LOCK":"10","SCALE":"2","NINE":"5"},"ref":"22","fitted":{"LOCK":"16","SCALE":"23","NINE":"24"},"t90":{"LOCK":"12","SCALE":"20","NINE":"23"}}
+      ],
+      "floor_mean_square_mm2":{"LOCK":"4","SCALE":"1","NINE":"25"}
+    }
+  ]
+}

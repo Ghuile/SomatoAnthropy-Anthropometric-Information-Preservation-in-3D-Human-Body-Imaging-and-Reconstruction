@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+Adds a versioned methods guide, three invented examples, point calculations for Tables 2, 3, 6 and 14, and a catalogue of source roles. See [methods](methods/v0.4.0/README.md) and [the paired inventory](checksums/v0.4.0/PAIR.csv). The reader package stays at 0.3.1.post1 and aggregate data at 0.3.1. Earlier editions retain their own citations, notices and release files.
+
 ## 0.3.1.post1
 
 Declares NetworkX 3.6.1 for the numerical example. The workflow tests the base installation before adding PyTorch, which supplied this dependency indirectly. Both aggregate editions, analysis code, numerical references and study results are unchanged.

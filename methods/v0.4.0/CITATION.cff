@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Cite companion edition 0.4.0 and the versions used of reader 0.3.1.post1 and aggregate data 0.3.1."
+type: software
+title: "SomatoAnthropy: Preservation of Digital Anthropometric Information in 3D Human Body Reconstruction"
+version: "0.4.0"
+license:
+  - MIT
+  - CC-BY-4.0
+authors:
+  - family-names: Nikolaou
+    given-names: Vasileios
+  - family-names: Chen
+    given-names: Daqing
+  - family-names: Xiao
+    given-names: Perry
+repository-code: "https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction"
+url: "https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/releases/tag/v0.4.0"
