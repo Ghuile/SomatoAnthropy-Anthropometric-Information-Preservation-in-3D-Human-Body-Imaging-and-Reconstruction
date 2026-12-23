@@ -1,7 +1,7 @@
 {
-  "version": "0.3.1",
-  "status": "Versioned software and aggregate reader",
-  "active_public_version": "0.3.1",
+  "version": "0.3.1.post1",
+  "status": "Software packaging correction for the numerical example",
+  "active_public_version": "0.3.1.post1",
   "software_archive": "SomatoAnthropy_Reproducibility.zip",
   "aggregate_archive": "SomatoAnthropy_Aggregates.zip",
   "aggregate_binding": "src/somatoanthropy/revision/binding031.json",
@@ -33,6 +33,8 @@
   },
   "aggregate_revision": "8e730d3f93207f6567f8f4bd2f0db6f00b06da0a",
   "aggregate_path": "releases/v0.3.1",
-  "release_tag": "v0.3.1",
-  "prior_reader_version": "0.3.0"
+  "release_tag": "v0.3.1.post1",
+  "prior_reader_version": "0.3.0",
+  "aggregate_version": "0.3.1",
+  "previous_software_version": "0.3.1"
 }

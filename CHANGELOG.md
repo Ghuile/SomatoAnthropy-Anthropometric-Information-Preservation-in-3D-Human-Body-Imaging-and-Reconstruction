@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1.post1
+
+Declares NetworkX 3.6.1 for the numerical example. The workflow tests the base installation before adding PyTorch, which supplied this dependency indirectly. Both aggregate editions, analysis code, numerical references and study results are unchanged.
+
 ## 0.3.1
 
 Adds indexed result lookup and lineage, extended delayed continuation tests, matched grid and girth validation, separate search and scoring, source contour recovery, root-relative WAIST-01 inputs and an explicit transform check. The reader accepts the v0.3.0 and v0.3.1 data editions using separate inventories. The workflow checks invented fixtures and verifies the linked data edition independently. See [the capabilities](docs/capabilities.csv) for coverage and limitations.

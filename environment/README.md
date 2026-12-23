@@ -1,6 +1,6 @@
 # Environments
 
-Use the [installation instructions](../README.md) for the v0.3.1 package. The interpreter for the numerical checks was Python 3.11.17 on Windows with NumPy 2.4.6, SciPy 1.17.1, trimesh 4.9.0 and CPU torch 2.8.0. Use a single numerical thread. The historical constraints in `review-constraints.txt` identify an earlier environment. Use the pinned dependencies in the current `pyproject.toml` for this edition.
+Use the [installation instructions](../README.md) for the v0.3.1.post1 package. The interpreter for the numerical checks was Python 3.11.17 on Windows with NumPy 2.4.6, SciPy 1.17.1, trimesh 4.9.0, NetworkX 3.6.1 and CPU torch 2.8.0. Use a single numerical thread. The historical constraints in `review-constraints.txt` identify an earlier environment. Use the pinned dependencies in the current `pyproject.toml` for this edition.
 
 ## Historical native runtime
 

@@ -29,7 +29,7 @@ def fields(row, names):
 
 
 def check(path, edition):
-    require(metadata.version("somatoanthropy") == "0.3.1", "Install the matching reader")
+    require(metadata.version("somatoanthropy") == "0.3.1.post1", "Install the matching reader")
     data = reader.authenticated(path)
     require(json.loads(data["schema.json"])["version"] == edition, "Wrong data edition")
     archive = reference.Dataset(data)
@@ -111,7 +111,7 @@ def download_edition(directory):
     base = f"https://huggingface.co/datasets/{HF_DATASET}/resolve/{HF_REVISION}/releases/v0.3.1/"
     for name, expected in sorted(spec["members"].items()):
         require(re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", name), "Unexpected file name")
-        request = Request(base + name, headers={"User-Agent": "somatoanthropy/0.3.1"})
+        request = Request(base + name, headers={"User-Agent": "somatoanthropy/0.3.1.post1"})
         for attempt in range(3):
             try:
                 with urlopen(request, timeout=40) as response:

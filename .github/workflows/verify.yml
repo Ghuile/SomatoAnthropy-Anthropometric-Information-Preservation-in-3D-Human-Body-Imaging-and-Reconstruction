@@ -1,4 +1,4 @@
-name: Verify SomatoAnthropy 0.3.1
+name: Verify SomatoAnthropy 0.3.1.post1
 "on":
   push:
   pull_request:
@@ -45,8 +45,23 @@ jobs:
           python -m pip download --only-binary=:all: --no-deps --dest "$RUNNER_TEMP/cpu" \
             --index-url https://download.pytorch.org/whl/cpu torch==2.8.0+cpu
           python -m pip download --only-binary=:all: --dest "$RUNNER_TEMP/wheels" \
-            setuptools==82.0.1 numpy==2.4.6 scipy==1.17.1 trimesh==4.9.0 PyYAML==6.0.3 pytest==9.1.1 \
+            setuptools==82.0.1 numpy==2.4.6 scipy==1.17.1 trimesh==4.9.0 PyYAML==6.0.3 networkx==3.6.1 pytest==9.1.1 \
             "$RUNNER_TEMP"/cpu/torch-*.whl
+      - name: Run the numerical example with only base dependencies
+        env:
+          PIP_NO_INDEX: "1"
+          PIP_DISABLE_PIP_VERSION_CHECK: "1"
+          OMP_NUM_THREADS: "1"
+          OPENBLAS_NUM_THREADS: "1"
+        run: |
+          python -m venv "$RUNNER_TEMP/base"
+          py="$RUNNER_TEMP/base/bin/python"
+          "$py" -m pip install --no-index --find-links "$RUNNER_TEMP/wheels" .
+          "$py" -m pip check
+          cd "$RUNNER_TEMP"
+          "$py" -I -B -c "from importlib.util import find_spec; import networkx; assert networkx.__version__ == '3.6.1' and find_spec('torch') is None"
+          "$py" -I -B -m somatoanthropy example > example.json
+          grep -q NO_INTERSECTION example.json
       - name: Install offline and test invented inputs
         env:
           PIP_NO_INDEX: "1"

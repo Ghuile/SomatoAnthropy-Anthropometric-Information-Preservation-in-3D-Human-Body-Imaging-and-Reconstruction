@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "somatoanthropy"
-version = "0.3.1"
+version = "0.3.1.post1"
 description = "Research methods and aggregate verification for SomatoAnthropy"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "LICENSES/*.txt", "NOTICE", "third_party/*.txt"]
 requires-python = ">=3.11,<3.14"
-dependencies = ["numpy==2.4.6", "scipy==1.17.1", "trimesh==4.9.0", "PyYAML==6.0.3"]
+dependencies = ["numpy==2.4.6", "scipy==1.17.1", "trimesh==4.9.0", "PyYAML==6.0.3", "networkx==3.6.1"]
 
 [project.optional-dependencies]
 review = ["pytest==9.1.1", "ruff==0.16.10", "matplotlib==3.10.8"]

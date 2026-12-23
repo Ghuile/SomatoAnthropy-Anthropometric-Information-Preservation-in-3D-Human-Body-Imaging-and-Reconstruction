@@ -2,18 +2,18 @@
 
 **Preservation of Digital Anthropometric Information in 3D Human Body Reconstruction**
 
-Version 0.3.1 provides a reader for published aggregate results, executable checks on invented inputs and analysis components for separately authorised data. The reader can verify stored estimates and trace their sources. Repeating the participant analyses requires additional inputs. See [the capability table](docs/capabilities.csv) for the limits of each route.
+Version 0.3.1.post1 provides a reader for published aggregate results, executable checks on invented inputs and analysis components for separately authorised data. The reader can verify stored estimates and trace their sources. Repeating the participant analyses requires additional inputs. See [the capability table](docs/capabilities.csv) for the limits of each route.
 
 ## Choose the files
 
-Download `SomatoAnthropy_Reproducibility.zip` and `SomatoAnthropy_Aggregates.zip` from [the v0.3.1 release](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/releases/tag/v0.3.1). Use the named assets and retain their filenames. The automatically generated source archives contain a different selection of files. For the reader alone, the wheel `somatoanthropy-0.3.1-py3-none-any.whl` can replace the software ZIP. The [Hugging Face edition](https://huggingface.co/datasets/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3DHumanBody-Imaging-and-Reconstruction/tree/8e730d3f93207f6567f8f4bd2f0db6f00b06da0a/releases/v0.3.1) contains the same 21 data files unpacked.
+Download `SomatoAnthropy_Reproducibility.zip` and `SomatoAnthropy_Aggregates.zip` from [the v0.3.1.post1 release](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/releases/tag/v0.3.1.post1). Use the named assets and retain their filenames. The automatically generated source archives contain a different selection of files. For the reader alone, the wheel `somatoanthropy-0.3.1.post1-py3-none-any.whl` can replace the software ZIP. The [Hugging Face edition](https://huggingface.co/datasets/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3DHumanBody-Imaging-and-Reconstruction/tree/8e730d3f93207f6567f8f4bd2f0db6f00b06da0a/releases/v0.3.1) contains the same 21 data files unpacked.
 
 ## Quick check without numerical dependencies
 
 Create a Python 3.11–3.13 virtual environment with `python -m venv .venv`. Activate it with `.\.venv\Scripts\Activate.ps1` on Windows PowerShell or `. .venv/bin/activate` on POSIX. With the wheel and data ZIP in the current directory, run
 
 ```text
-python -m pip install --no-index --no-deps ./somatoanthropy-0.3.1-py3-none-any.whl
+python -m pip install --no-index --no-deps ./somatoanthropy-0.3.1.post1-py3-none-any.whl
 python -m somatoanthropy --data SomatoAnthropy_Aggregates.zip check
 python -m somatoanthropy --data SomatoAnthropy_Aggregates.zip result FST-W8S-00195
 ```
@@ -21,6 +21,8 @@ python -m somatoanthropy --data SomatoAnthropy_Aggregates.zip result FST-W8S-001
 Expect 3,699 scalar results and 3,916 indexed keys. The schedule result is −6.265 mm [−10.928, −2.010]. This minimal installation deliberately omits the numerical dependencies listed in package metadata. A `pip check` in this environment will report those missing packages. Use the full installation below for numerical tests.
 
 ## Install the numerical package in a fresh environment
+
+Version 0.3.1.post1 declares NetworkX for the Trimesh contour calculation in the invented example. The aggregate data remain at v0.3.1. If using the [original v0.3.1 software](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/releases/tag/v0.3.1), run `python -m pip install networkx==3.6.1` alongside the numerical installation. For that original source ZIP offline, use `python -m pip install --no-index -f ../wheelhouse networkx==3.6.1 .` with the NetworkX wheel included. Reading the tables alone does not require NetworkX.
 
 Use Python 3.11 for the tested numerical route. Extract the software ZIP into a new directory, leave the data ZIP beside it and work in the directory containing `pyproject.toml`. The remaining commands assume this layout. Create a virtual environment with `python -m venv .venv`. Activate it with `.\.venv\Scripts\Activate.ps1` on Windows PowerShell or `. .venv/bin/activate` on POSIX. Choose one installation route.
 
@@ -30,13 +32,13 @@ For a normal source installation with dependency resolution use
 python -m pip install .
 ```
 
-For offline use, first prepare a platform-matched wheelhouse containing setuptools 82.0.1 and the pinned NumPy, SciPy, trimesh and PyYAML builds in `pyproject.toml`, including dependencies. Install from the local source with
+For offline use, first prepare a platform-matched wheelhouse containing setuptools 82.0.1 and the pinned NumPy, SciPy, trimesh, NetworkX and PyYAML builds in `pyproject.toml`, including dependencies. Install from the local source with
 
 ```text
 python -m pip install --no-index --find-links ../wheelhouse .
 ```
 
-An already built local wheel can replace the final dot. Use `../somatoanthropy-0.3.1-py3-none-any.whl` if it is beside the extracted folder. The reader itself needs only the Python standard library. For a reader-only environment, `python -m pip install --no-index --no-deps ../somatoanthropy-0.3.1-py3-none-any.whl` skips numerical dependencies. The example and numerical tests need the full installation.
+An already built local wheel can replace the final dot. Use `../somatoanthropy-0.3.1.post1-py3-none-any.whl` if it is beside the extracted folder. The reader itself needs only the Python standard library. For a reader-only environment, `python -m pip install --no-index --no-deps ../somatoanthropy-0.3.1.post1-py3-none-any.whl` skips numerical dependencies. The example and numerical tests need the full installation.
 
 ## Read a result
 
@@ -103,11 +105,11 @@ To verify the same edition directly from Hugging Face, use the explicit online o
 python -I -B tools/verify_pair.py --hub --edition 0.3.1
 ```
 
-For the earlier data archive, keep a separate directory and use `python -I -B tools/verify_pair.py ../v0.3.0/SomatoAnthropy_Aggregates.zip --edition 0.3.0`. The 0.3.1 reader supports both editions. The original 0.3.0 reader supports only its matching data.
+For the earlier data archive, keep a separate directory and use `python -I -B tools/verify_pair.py ../v0.3.0/SomatoAnthropy_Aggregates.zip --edition 0.3.0`. The 0.3.1.post1 reader supports both editions. The original 0.3.0 reader supports only its matching data.
 
 ## Rebuild the software distribution
 
-Start from the v0.3.1 checkout or a clean extraction of the software ZIP. Run `python -I -B tools/package_archive.py ../rebuilt.zip` with a fresh output path. The builder uses a fixed member list, normalised ZIP metadata and a SHA-256 inventory. Compare member checksums across runtimes because compression can differ.
+Start from the v0.3.1.post1 checkout or a clean extraction of the software ZIP. Run `python -I -B tools/package_archive.py ../rebuilt.zip` with a fresh output path. The builder uses a fixed member list, normalised ZIP metadata and a SHA-256 inventory. Compare member checksums across runtimes because compression can differ.
 
 Build the wheel from a fresh extraction of the 172-member software ZIP. A direct build from the entire repository also collects historical modules `aggregate.py` and `claims.py` outside this distribution. In a Python 3.11 environment with setuptools 82.0.1 installed, set `SOURCE_DATE_EPOCH` to `1797984000` and run
 
