@@ -1,6 +1,6 @@
 # Inputs and permissions
 
-Each third-party dataset, model and other upstream asset remains subject to its provider’s user agreement and licence. Obtain the required assets directly from the provider and complete any required registration or acceptance before use. The study’s processing of research assets was covered by London South Bank University’s existing research clearance for research purposes. That clearance does not grant access to third-party assets or replace the terms governing your own use.
+Each third-party dataset, model and other upstream asset remains subject to its provider’s user agreement and licence. Obtain the required assets directly from the provider and complete any required registration or acceptance before use. London South Bank University confirmed that research use of these datasets required no separate ethics committee review. That clearance does not grant access to third-party assets or replace the terms governing your own use.
 
 The numerical reader needs only the paired aggregate package. Install the matching software separately. Keep private inputs and generated results outside both projects.
 

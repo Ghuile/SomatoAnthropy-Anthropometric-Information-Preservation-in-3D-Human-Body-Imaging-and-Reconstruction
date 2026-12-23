@@ -1,21 +1,6 @@
 # Environments
 
-## Public analysis and review
-
-Use Python 3.11 (validated with 3.11.17; also tested independently on 3.12.14) and `pip install -e ".[review]"`.
-Direct requirements are exact in pyproject.toml; `review-constraints.txt` records
-the validated transitive versions. To use these constraints in a fresh environment:
-
-```text
-python -m pip install -c environment/review-constraints.txt -e ".[review]"
-python -m pip check
-```
-
-The analysis environment uses NumPy 2.4.6, SciPy 1.17.1 and trimesh 4.9.0.
-Matplotlib is needed only for aggregate figures. The public tests and aggregate
-commands run without torch, MHR, clad-body, participant data or downloaded models.
-Optional torch tests have also been run separately with PyTorch 2.8.0 on an
-invented differentiable model; this is not validation of a real native fit.
+Use the [installation instructions](../README.md) for the v0.3.1 package. The interpreter for the numerical checks was Python 3.11.17 on Windows with NumPy 2.4.6, SciPy 1.17.1, trimesh 4.9.0 and CPU torch 2.8.0. Use a single numerical thread. The historical constraints in `review-constraints.txt` identify an earlier environment. Use the pinned dependencies in the current `pyproject.toml` for this edition.
 
 ## Historical native runtime
 
@@ -45,15 +30,4 @@ trimesh would change the frozen comparison environment.
 
 A separate compatibility check installed the exact upstream distribution without
 its dependency solver and confirmed all pinned source bytes plus the 61%-height
-convex-hull measurement on an invented prism. The following explicit exception
-was tested in a disposable comparator environment:
-
-```text
-python -m pip install --no-deps --ignore-requires-python https://github.com/datar-psa/clad-body/archive/a2140a74555a6382e1712ec1a5d8dc939b59e655.zip
-python -m pytest tests/test_release_integration.py -k pinned_official_comparator
-```
-
-This environment intentionally does not satisfy that distribution's declared
-Python/trimesh requirements. Keep it separate from the clean Level 1 environment;
-it is a bounded source-compatibility check, not a general support claim. No
-comparator dependency or model is downloaded automatically by the test suite.
+convex-hull measurement on an invented prism. The historical exception does not establish general compatibility. Obtain the upstream source under the applicable terms and check the pinned bytes. The published [historical environment record](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/tree/d06408f85f5231c8e1be6684e247538516479303/environment/README.md) gives the earlier comparator commands. No provider software or assets accompany this package.

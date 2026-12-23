@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "Please cite SomatoAnthropy software version 0.3.0 when using these methods or the aggregate reader."
+message: "Cite the software and aggregate data editions you used, including their versions."
 type: software
 title: "SomatoAnthropy: Preservation of Digital Anthropometric Information in 3D Human Body Reconstruction"
-version: 0.3.0
+version: 0.3.1
 license:
   - MIT
   - CC-BY-4.0

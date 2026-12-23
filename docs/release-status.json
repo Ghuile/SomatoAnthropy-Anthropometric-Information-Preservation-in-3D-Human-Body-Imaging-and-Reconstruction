@@ -1,12 +1,15 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
+  "status": "Versioned software and aggregate reader",
+  "active_public_version": "0.3.1",
   "software_archive": "SomatoAnthropy_Reproducibility.zip",
   "aggregate_archive": "SomatoAnthropy_Aggregates.zip",
-  "aggregate_binding": "src/somatoanthropy/revision/binding.json",
+  "aggregate_binding": "src/somatoanthropy/revision/binding031.json",
+  "prior_binding": "src/somatoanthropy/revision/binding.json",
   "licence_scope": "docs/licensing.md",
   "software_licence": "MIT",
   "project_documentation_licence": "CC-BY-4.0",
-  "ci_scope": "Installed software and invented fixtures",
+  "ci_scope": "Invented tests on push, pull request and dispatch. Rebuild and check the pinned Hugging Face edition on push to main and dispatch.",
   "historical_status": {
     "v0.2.1": {
       "github_visibility": "public",
@@ -27,5 +30,9 @@
       "data_release_package": "releases/v0.2.1",
       "release_binding": "The published release receipt binds full software/data commits and archive checksums; tag creation follows successful CI."
     }
-  }
+  },
+  "aggregate_revision": "8e730d3f93207f6567f8f4bd2f0db6f00b06da0a",
+  "aggregate_path": "releases/v0.3.1",
+  "release_tag": "v0.3.1",
+  "prior_reader_version": "0.3.0"
 }

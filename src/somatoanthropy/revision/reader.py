@@ -55,8 +55,20 @@ def plain(p):
 
 
 def authenticated(path):
-    spec = json.loads(files(__package__).joinpath("binding.json").read_bytes())
-    require(spec["version"] == "0.3.0" and spec["archive"] == "SomatoAnthropy_Aggregates.zip")
+    """Match the 0.3.0 or 0.3.1 release against separate exact inventories."""
+    for version, name in (("0.3.0", "binding.json"), ("0.3.1", "binding031.json")):
+        spec = json.loads(files(__package__).joinpath(name).read_bytes())
+        require(spec["version"] == version and spec["archive"] == "SomatoAnthropy_Aggregates.zip")
+        try:
+            data = _authenticated(path, spec)
+        except ValueError:
+            continue
+        require(json.loads(data["schema.json"])["version"] == version)
+        return data
+    raise ValueError("unrecognised or modified release")
+
+
+def _authenticated(path, spec):
     parts = spec["members"]
     safe(parts)
     requested = Path(path)
@@ -119,6 +131,10 @@ def read(path, action, key=None):
     data = authenticated(path)
     if action == "check":
         return reference.validate(data)
+    if action == "lineage":
+        return reference.Dataset(data).lineage(key)
+    if action == "claim":
+        return reference.Dataset(data).claim(key)
     if action == "result":
         return reference.result(data, key)
     if action == "display":

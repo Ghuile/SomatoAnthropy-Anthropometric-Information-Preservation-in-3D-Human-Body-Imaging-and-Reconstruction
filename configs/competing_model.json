@@ -1,0 +1,33 @@
+{
+  "scope": "Saved aggregate only",
+  "models": [
+    "MHR",
+    "SMPL-X"
+  ],
+  "contrast": "MHR minus SMPL-X",
+  "result_keys": [
+    "T-modelsupp-1-01",
+    "T-modelsupp-1-02",
+    "T-modelsupp-1-03",
+    "T-modelsupp-1-04"
+  ],
+  "inputs": "NOMO v3 matched registrations, original identity pairing, bounding-box-centred Y-up metres and verified model-specific posture",
+  "scale": 1,
+  "optimizer": "Adam CPU float32",
+  "threads": 1,
+  "stage_updates": [
+    1000,
+    1000
+  ],
+  "shape_parameters": [
+    45,
+    10
+  ],
+  "samples_per_direction": 8192,
+  "evaluation_samples_per_direction": 4096,
+  "outputs": [
+    "fitted surface distance in mm",
+    "fitted vertical extent MAE in mm"
+  ],
+  "external_requirements": "Independently licensed models, upstream runtimes and original starts. SMPL-X native fitting unavailable."
+}

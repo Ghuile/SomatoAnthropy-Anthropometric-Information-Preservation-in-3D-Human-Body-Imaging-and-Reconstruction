@@ -33,20 +33,31 @@ class RecordStore:
         self.root = Path(root).resolve()
         self.private = Path(output).resolve()
         self.public = self.private / "tables"
-        if self.private == self.root or self.root.is_relative_to(self.private):
+        if self.private.is_relative_to(self.root) or self.root.is_relative_to(self.private):
             raise ValueError("OUTPUT_MUST_NOT_CONTAIN_INPUT_ROOT")
         self.sources = sources or {}
         self.public_sources = public_sources or {}
-        self.input_pins = {str((self.root / k).resolve()): v for k, v in (input_pins or {}).items()}
+        self.input_pins = {}
+        for name, digest in (input_pins or {}).items():
+            target = self.input_path(name)
+            if target in self.input_pins or not isinstance(digest, str) or len(digest) != 64:
+                raise ValueError("Duplicate pin or invalid digest")
+            self.input_pins[target] = digest
 
-    def pin(self, name: str | Path, expected: str | None = None) -> Path:
+    def input_path(self, name: str | Path) -> Path:
         path = Path(str(name).replace("\\", "/"))
         path = (self.root / path).resolve() if not path.is_absolute() else path.resolve()
         if not path.is_relative_to(self.root):
             raise ValueError("INPUT_ESCAPES_DECLARED_ROOT")
+        return path
+
+    def pin(self, name: str | Path, expected: str | None = None) -> Path:
+        path = self.input_path(name)
         if not path.is_file():
             raise FileNotFoundError(path.name)
-        expected = expected or self.input_pins.get(str(path))
+        if self.input_pins and expected is not None and expected != self.input_pins.get(path):
+            raise ValueError("Mismatched input pin")
+        expected = expected or self.input_pins.get(path)
         if self.input_pins and expected is None:
             raise ValueError("UNPINNED_INPUT:" + path.name)
         if expected is not None and hashlib.sha256(path.read_bytes()).hexdigest() != expected:

@@ -13,15 +13,15 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data", type=Path, help="aggregate ZIP or extracted release folder")
     sub = p.add_subparsers(dest="action", required=True)
-    for action in ("check", "example", "protocol", "schedule", "result", "display"):
+    for action in ("check", "example", "protocol", "schedule", "result", "display", "claim", "lineage"):
         q = sub.add_parser(action)
-        if action in ("result", "display"):
+        if action in ("result", "display", "claim", "lineage"):
             q.add_argument("key")
         if action == "schedule":
             q.add_argument("local", type=Path, help="authorised aligned schedule JSON")
     a = p.parse_args()
     try:
-        if a.action in ("check", "result", "display"):
+        if a.action in ("check", "result", "display", "claim", "lineage"):
             if a.data is None:
                 p.error("--data is required")
             out = reader.read(a.data, a.action, getattr(a, "key", None))

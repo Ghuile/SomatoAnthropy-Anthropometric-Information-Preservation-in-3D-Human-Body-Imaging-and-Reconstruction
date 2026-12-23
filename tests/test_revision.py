@@ -148,6 +148,8 @@ def test_schedule():
         fixed=dict(reference="10", early="11", delayed="12"),
         own_navel=dict(reference="10", early="12", delayed="11"),
     )
+    for site in g.values():
+        site.update(position=0, unit="cm", protocol="invented")
     assert a.girth([dict(SMPL=g, CAESAR=g)])["point"]["SMPL.interaction"] == 2
 
 

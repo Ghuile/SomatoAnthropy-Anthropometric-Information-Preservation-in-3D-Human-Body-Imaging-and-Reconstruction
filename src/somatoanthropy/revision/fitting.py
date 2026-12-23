@@ -1,5 +1,7 @@
 """CPU fitting adapter. Importing this module never loads a native model or starts optimisation."""
 
+import hashlib
+import io
 import math
 
 import numpy as np
@@ -50,8 +52,6 @@ def protocol(arm, timing, budget, cell):
         raise ValueError("grid design")
     if arm == "SAVED":
         raise ValueError("use saved production state directly")
-    if budget == 300 and arm not in ("LOCK", "NINE", "SCALE"):
-        raise ValueError("extended arm")
     return dict(
         indices=MASKS[arm],
         scale=arm in ("SCALE", "JOINT"),
@@ -70,12 +70,19 @@ def prepare(raw, matrix):
     return v, f
 
 
-def fit(model, faces, source, arm, timing, budget, cell, shift, saved=None):
+def fit(model, faces, source, arm, timing, budget, cell, shift, saved=None,
+        *, checkpoint=None, resume=None, binding=None):
     """Run only on a trusted LOD1 model after the caller verifies all assets and permissions."""
     import torch
     from scipy.spatial import cKDTree
 
     plan = protocol(arm, timing, budget, cell)
+    if torch.get_num_threads() != 1:
+        raise ValueError("set torch.set_num_threads(1) before CPU fitting")
+    persistent = checkpoint is not None or resume is not None
+    if persistent and (timing != "delayed" or cell != "s0" or not isinstance(binding, str)
+                       or not binding.strip()):
+        raise ValueError("only delayed s0 with a fixed job/model binding supports restart")
     if (saved is None) != (timing == "early"):
         raise ValueError("production state requirement")
 
@@ -87,7 +94,7 @@ def fit(model, faces, source, arm, timing, budget, cell, shift, saved=None):
 
     base = torch.zeros(1, 204) if saved is None else tensor(saved["lbs_model_params"], (1, 204))
     expr = torch.zeros(1, 72) if saved is None else tensor(saved["face_expr_coeffs"], (1, 72))
-    if torch.any(base[:, 130:]):
+    if torch.any(base[:, 130:]) or torch.any(expr):
         raise ValueError("expected locked production controls")
     p = dict(
         identity=torch.zeros(1, 45) if saved is None else tensor(saved["identity_coeffs"], (1, 45)),
@@ -139,7 +146,57 @@ def fit(model, faces, source, arm, timing, budget, cell, shift, saved=None):
         tris = torch.tensor(faces[idx], dtype=torch.long)
         weights = torch.tensor(bary, dtype=torch.float32)
         best = None
-        for j in range(steps):
+        if persistent:
+            # Bind each job to the exact input, topology, production state, parameters
+            # and face draws. Budget may increase without redrawing either sample.
+            def signature(x):
+                x = np.asarray(x)
+                return (tuple(x.shape), str(x.dtype), hashlib.sha256(x.tobytes()).hexdigest())
+
+            matching = dict(
+                version="0.3.1", job=binding, arm=arm, timing=timing, cell=cell,
+                torch=str(torch.__version__), numpy=np.__version__, rates=rates,
+                pose=POSE, rig=ids, bounds=BOUNDS, seeds=plan["seeds"], weight=plan["weight"],
+                inputs=[signature(x) for x in
+                        (sv, sf, faces, cloud, idx, bary, base, expr, *snapshot().values())],
+            )
+        if resume is not None:
+            # Only trusted, caller-generated snapshots are supported. Retain
+            # their SHA-256 separately from the payload at checkpoint time.
+            payload, expected = resume
+            if hashlib.sha256(payload).hexdigest() != expected:
+                raise ValueError("checkpoint digest")
+            state = torch.load(io.BytesIO(payload), weights_only=True, map_location="cpu")
+            trace, best = state["history"], state["best"]
+            n = len(trace)
+            if (state["matching"] != matching or not 0 < n < steps or n % 10
+                    or any(r["step"] != i or not math.isfinite(r["objective"])
+                           for i, r in enumerate(trace))
+                    or min((r["objective"], i) for i, r in enumerate(trace)) != best[:2]):
+                raise ValueError("checkpoint condition, trace or pre-update selection")
+            for block in (state["terminal"], best[2]):
+                if set(block) != set(p) or any(
+                    block[k].shape != x.shape or block[k].dtype != x.dtype
+                    or not torch.isfinite(block[k]).all() for k, x in p.items()
+                ):
+                    raise ValueError("checkpoint parameters")
+            adam = state["adam"]
+            if (adam["param_groups"] != opt.state_dict()["param_groups"]
+                    or set(adam["state"]) != set(range(len(p)))):
+                raise ValueError("checkpoint optimizer")
+            for i, x in enumerate(p.values()):
+                moments = adam["state"][i]
+                if float(moments["step"]) != n or any(
+                    moments[k].shape != x.shape or not torch.isfinite(moments[k]).all()
+                    for k in ("exp_avg", "exp_avg_sq")
+                ):
+                    raise ValueError("checkpoint Adam statistics")
+            with torch.no_grad():
+                for name, x in p.items():
+                    x.copy_(state["terminal"][name])
+            opt.load_state_dict(adam)
+            torch.set_rng_state(state["rng"])
+        for j in range(len(trace) if resume is not None else 0, steps):
             opt.zero_grad(set_to_none=True)
             sampled = (vertices()[tris] * weights[..., None]).sum(1)
             raw = sampled.detach().numpy()
@@ -189,6 +246,12 @@ def fit(model, faces, source, arm, timing, budget, cell, shift, saved=None):
                     projected=projection,
                 )
             )
+            if checkpoint is not None and (j + 1) % 10 == 0:
+                stream = io.BytesIO()
+                torch.save(dict(matching=matching, terminal=snapshot(), history=trace,
+                                best=best, adam=opt.state_dict(), rng=torch.get_rng_state()), stream)
+                payload = stream.getvalue()
+                checkpoint(j + 1, payload, hashlib.sha256(payload).hexdigest())
         # Production stages 1 and 2 transfer terminal values. Stage 3 and continuation use the first minimum.
         p = best[2] if continuation or stage == 2 else snapshot()
     params = dict(
@@ -210,9 +273,9 @@ def evaluate(model, faces, params, shift, scale, t90, source, seed):
     canonical = transfer_t90(params, t90)
     v, _ = native_forward(model, params)
     u, _ = native_forward(model, canonical)
-    fitted = v * 0.01 * scale + shift
-    target = u * 0.01 * scale
-    target[:, 1] -= target[:, 1].min()
+    from ..reconstruction import working_vertices
+    fitted = working_vertices(v, scale, shift, "fitted")
+    target = working_vertices(u, scale, shift, "canonical")
     sm = surface_pair(source, (fitted, faces), count=4096, seed=seed)["global"]
     ext = [float(np.ptp(z[:, 1]) * 1000) for z in (source[0], fitted, target)]
     return (

@@ -16,7 +16,7 @@ from somatoanthropy.geometry.anthropometry.t90_remeasurement import transfer_t90
 from somatoanthropy.geometry.mpii_mhr_fit01.storage import write_npz
 from somatoanthropy.geometry.nomo_caesar_mhr_fit04.core import transform
 from somatoanthropy.geometry.nomo_caesar_mhr_fit04.source import surface_mask
-from somatoanthropy.reconstruction import check_hashes, clad_api, load_native, native_forward
+from somatoanthropy.reconstruction import check_hashes, clad_api, load_native, native_forward, working_vertices
 from somatoanthropy.repeated import geometry_summary
 from somatoanthropy.workflow import RecordStore
 
@@ -133,26 +133,26 @@ def run(action, config, store):
                 canonical = transfer_t90(initial, reference)
                 for state, controls in [("fitted", initial), ("canonical", canonical)]:
                     v, sk = native_forward(model, controls)
-                    vv, ss = native_forward(model, controls)
-                    if (
-                        not np.isfinite(v).all()
-                        or not np.isfinite(sk).all()
-                        or np.max(abs(v - vv)) > 1e-5
-                        or not np.array_equal(sk, ss)
-                    ):
-                        raise ValueError("NONREPRODUCIBLE_NATIVE_FORWARD")
-                    shift = (
-                        np.asarray(job["initial_translation"])
-                        if state == "fitted"
-                        else np.array([0, -v[:, 1].min() * 0.01, 0])
-                    )
+                    transform_spec = job["transform"]
+                    if (set(transform_spec) != {"scale", "translation_m", "axis", "unit"}
+                            or transform_spec["axis"] != "Y" or transform_spec["unit"] != "m"
+                            or not np.isfinite(sk).all()):
+                        raise ValueError("UNSUPPORTED_TRANSFORM_OR_SKELETON")
+                    scale = transform_spec["scale"]
+                    archived = store.arrays(job["stored"][state])
+                    if not np.array_equal(archived["faces"], faces):
+                        raise ValueError("STORED_TOPOLOGY_MISMATCH")
+                    xyz = working_vertices(v, scale, transform_spec["translation_m"], state,
+                                           stored_m=archived["vertices"])
+                    floor = 0 if state == "fitted" else -float(v[:, 1].min()) * 0.01 * scale
                     write_npz(
                         folder / (state + "_lod0.npz"),
-                        vertices=v.astype(float) * 0.01 + shift,
+                        vertices=xyz,
+                        scale=np.array(scale),
                         faces=faces,
                         skeleton=sk.reshape(-1, 8),
                         joint_names=np.array([j.name for j in model.character.skeleton.joints]),
-                        floor_translation_m=np.array(0 if state == "fitted" else shift[1]),
+                        floor_translation_m=np.array(floor),
                     )
                 write_npz(folder / "canonical_pose.npz", **canonical)
     else:

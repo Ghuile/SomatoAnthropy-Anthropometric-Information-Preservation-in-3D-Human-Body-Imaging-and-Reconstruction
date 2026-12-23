@@ -112,13 +112,7 @@ def validate(data):
         require(
             (path in PATHS and endpoint == "surface")
             or (path == "pair" and endpoint in ("floor_rms", "centred_rms"))
-            or (
-                op == "factorial"
-                and (
-                    (path == "pair" and endpoint == "centred_rms")
-                    or (path in PATHS and endpoint in ("fitted_abs", "t90_abs"))
-                )
-            )
+            or (path in PATHS and endpoint in ("fitted_abs", "t90_abs"))
         )
     elif op == "rms":
         require(endpoint == "t90_rms" and path == "pair")
@@ -128,8 +122,24 @@ def validate(data):
     n = PANELS[panel]
     require(type(people) is list and len(people) == n)
     rows = []
-    for person in people:
-        if op == "recovery":
+    for i, person in enumerate(people):
+        if op == "grid" and endpoint in ("fitted_abs", "t90_abs"):
+            # Keep both paths and each source/initial-model cell together.
+            # Repeated local indices make an accidental permutation detectable.
+            fields(person, PATHS)
+            grouped = {}
+            for side in PATHS:
+                cells = person[side]
+                fields(cells, CELLS)
+                grouped[side] = {}
+                for name, entry in cells.items():
+                    fields(entry, ("position", "cell", "path", "NINE", "SCALE"))
+                    require(type(entry["position"]) is int and entry["position"] == i)
+                    require(entry["cell"] == name and entry["path"] == side)
+                    grouped[side][name] = {k: entry[k] for k in ("NINE", "SCALE")}
+            checked = {side: grid(cells) for side, cells in grouped.items()}
+            rows.append(checked[path])
+        elif op == "recovery":
             rows.append(levels(person, ("source", "LOCK", "SCALE", "NINE"), True))
         else:
             rows.append({"factorial": factorial, "grid": grid, "rms": rms}[op](person))

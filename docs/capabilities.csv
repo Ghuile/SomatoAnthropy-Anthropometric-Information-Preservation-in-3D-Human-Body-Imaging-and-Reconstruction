@@ -1,0 +1,31 @@
+experiment,scope,command_or_locator,boundary
+Example,independently tested,python -m somatoanthropy example,Four invented groups and two paths each. NO_INTERSECTION. No native assets.
+Original E0 and NHANES,saved aggregate only,docs/reproducibility.md,14/15 original attempts. 27 unavailable. The separate corrected one-state replay is historical.
+Original E1 surface,documented licensed route unexecuted,scripts/licensed_pipeline.py geometry,"Original registered vertices, transform, faces and evaluation seed required."
+Original E2-1 and E2-2,documented licensed route unexecuted,scripts/licensed_pipeline.py continue-controls,"Requires fitted locked states, verified native model and original permissions."
+Original E3 D-FAUST,saved aggregate only,docs/revised_methods.md,B_common_raw_contour_cm covers all ten people. The stricter waist series has 36/60 observations.
+Original E3 reductions,documented licensed route unexecuted,scripts/licensed_pipeline.py repeated,Requires six linked canonical observations per person.
+Original E4,unavailable,docs/revised_methods.md,Two historical generators and original draw order are unavailable. Use saved reporting only.
+Original E5 and E5-S1/S2,documented licensed route unexecuted,scripts/licensed_pipeline.py e5 / e5s1 / e5s2,"Versioned input tables, qualification and source attachments required."
+Original WAIST-01,documented licensed route unexecuted,scripts/licensed_pipeline.py waist,"Requires the compatible upstream comparator and authenticated atlas, masks, meshes, saved selection details."
+WAIST-01 paths,independently tested,tests/test_patch.py::test_input_root,"Changed working directory, declared-root lookup and pin rejection on invented files."
+Transform and stored geometry,independently tested,tests/test_patch.py::test_transform,"Independent arrays, non-unit scale and nonzero translation. Canonical floor alignment and adverse inputs."
+Native replay,documented licensed route unexecuted,scripts/licensed_pipeline.py replay,"Requires pinned fitted and canonical vertices, topology, transform and model. Y-up, metres and positive scalar only."
+A / B / C and Phase B2,independently tested,tests/test_native_toy.py,"Reduced-sample differentiable fixture. Seven delayed arms at 100 and 300. Selection, bounds and terminal-state restarts. No native fidelity claim."
+A / B / C and Phase B2,documented licensed route unexecuted,scripts/fit_schedule.py,"LOD1 optimisation and LOD0 transfer require original locked states, licensed runtime and assets. Historical checkpoints incompatible."
+D and HBW,saved aggregate only,display text:HBW or result SCI-WP1-outcomes-00082,Ten HBW families on one path. Fitted surface distance in mm. SCI-WP1-outcomes-00090 in S29 concerns T90 extent MAE. Keep the two interval series separate.
+E and qualified E,saved aggregate only,result T-modelsupp-1-01,Two panels and two paths. Fitted contrast in mm. Qualified 1000 + 1000 updates.
+E native SMPL-X,unavailable,configs/competing_model.json,"No distributed SMPL-X fitter. Model, licences, posture calibration and start records required."
+F and science WP3,independently tested,tests/test_patch.py and tests/test_revision.py,"Synthetic selector, mask separation, seam and cycle components. Full historical scoring remains saved only."
+F source sensitivity,saved aggregate only,claim FIX-SMPL-fallback-T90-F3-F0,Paired fixed-group change in cm. Original and recovered-source intervals are separate series.
+G,saved aggregate only,display text:history,Filter experiment G. Six exploratory waist MAE contrasts in cm. T90 has 150 people and fitted has 148 on common support. Exclude the three UCSC rows.
+Phase A,saved aggregate only,display tab:expanded,Delayed comparison in 146 NOMO people. Separate paper and scalar intervals in mm.
+WP2 / Phase A / science WP1,saved aggregate only,claim PRINT-FSV-W8S-02231,Paper series distinct from scalar recomputations. Historical draw identities are required for exact regeneration.
+Phase B1,independently tested,tests/test_patch.py::test_grid_negative_and_positive,Four cells and two paths for each matched extent input. Earlier surface and RMS schemas require prealignment.
+"Phase C, science WP2/WP4/WP5",saved aggregate only,check then inspect results.csv and coverage.csv,Only listed records are available. The reader cannot reproduce held-out measurements or lacking draws.
+Engineering calibration and WP9,saved aggregate only,check then inspect results.csv,Saved diagnostics only. The candidate failed diversity screening. No human common-pose validation.
+Follow-up WP8,independently tested,tests/test_native_toy.py and tests/test_revision.py,Synthetic SCALE and NINE stage accounting. Original 440-update study inputs excluded.
+Follow-up WP8 measurements,tested arithmetic on invented inputs,tests/test_patch.py::test_girth_matching,"Paired direct and interaction arithmetic only, in cm. Supplying the same position cannot prove external identity."
+Schedule study,saved aggregate only,display tab:schedule and result FST-W8S-00195,"20-person interaction, no refit. Participant-level draws remain unavailable."
+Local scheduled fits,documented licensed route unexecuted,scripts/fit_schedule.py,Requires licensed model runtime and inputs. Full early versus delayed comparison cannot run from archives alone.
+Hosted CI and provider routes,workflow definition,.github/workflows/verify.yml,Invented inputs and a separate pinned data check. See Actions for run outcomes. Provider workflows require separate access.

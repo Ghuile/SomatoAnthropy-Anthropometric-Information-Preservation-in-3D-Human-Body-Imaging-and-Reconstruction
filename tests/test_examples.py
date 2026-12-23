@@ -1,13 +1,11 @@
 def test_examples():
     """Invented operation tests. No study measurements or real identifiers."""
-    import runpy
     from fractions import Fraction as F
     from itertools import combinations
-    from pathlib import Path
 
-    lib = runpy.run_path(
-        str(Path(__file__).resolve().parents[1] / "src/somatoanthropy/revision/comparisons.py")
-    )
+    from somatoanthropy.revision import comparisons
+
+    lib = vars(comparisons)
     compute = lib["compute"]
     checks = []
 
@@ -159,11 +157,9 @@ def test_examples():
 
 def test_invented():
     """Invented checks. Run with python -I -B invented.py."""
-    import runpy
-    from pathlib import Path
+    from somatoanthropy.revision import operations
 
-    directory = Path(__file__).resolve().parents[1] / "src/somatoanthropy/revision"
-    m = runpy.run_path(str(directory / "operations.py"))
+    m = vars(operations)
     passed = []
 
     def verify(name, condition):

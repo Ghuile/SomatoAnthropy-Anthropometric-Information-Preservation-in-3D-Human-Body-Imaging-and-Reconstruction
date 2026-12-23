@@ -39,6 +39,15 @@ def _require(ok, message):
         raise ValueError(message)
 
 
+def _match_cell(cell, claim):
+    # Keep all printed digits and signs. An explicit positive sign is optional.
+    number = r"([+-]?\d+(?:\.\d+)?)"
+    match = re.fullmatch(rf"{number}(?:\s*\[\s*{number}\s*,\s*{number}\s*\])?", cell.strip())
+    expected = tuple(claim[k].removeprefix("+") for k in ("estimate", "lower", "upper"))
+    _require(match and tuple(v.removeprefix("+") for v in match.groups("")) == expected,
+             "Cell disagrees with claim")
+
+
 def _number(text):
     # A signed value smaller than half a print unit is an interval, never zero.
     if text in ("nz-", "nz+"):
@@ -65,9 +74,15 @@ class Dataset:
 
     def _load(self, files):
         schema = json.loads(files["schema.json"].decode("utf-8"))
-        _require(schema["version"] == "0.3.0", "Wrong aggregate version")
+        _require(schema["version"] in ("0.3.0", "0.3.1"), "Wrong aggregate version")
+        columns = COLUMNS.copy()
+        if schema["version"] == "0.3.1":
+            _require({"result_index", "lineage", "series"} <= schema["tables"].keys(),
+                     "Missing result index or lineage")
+            for name, info in schema["tables"].items():
+                columns.setdefault(name, " ".join(info["columns"]))
         data = {}
-        for name, header in COLUMNS.items():
+        for name, header in columns.items():
             source = io.StringIO(files[name + ".csv"].decode("utf-8"), newline="")
             reader = csv.DictReader(source, strict=True)
             expected = schema["tables"][name]
@@ -78,11 +93,17 @@ class Dataset:
                 all(None not in row and None not in row.values() for row in rows), "Ragged rows"
             )
             data[name] = rows
-        _require(set(schema["tables"]) == set(COLUMNS), "Unexpected schema table")
+        _require(set(schema["tables"]) == set(columns), "Unexpected schema table")
         _require(
             schema["delimiter"] == "," and schema["encoding"] == "utf-8", "Unexpected CSV dialect"
         )
         self.counts = {name: len(rows) for name, rows in data.items()}
+        self.claims = _unique(data.get("result_index", []), "key")
+        for row in self.claims.values():
+            _require(bool(row["lower"]) == bool(row["upper"]), "Incomplete claim limits")
+            if row["lower"]:
+                _require(row["estimate"] and row["unit"], "Missing claim estimate or unit")
+                _require(_number(row["lower"]) <= _number(row["upper"]), "Claim limits")
         scenarios = _unique(data["effects"], "example")
         _require(set(scenarios) == set(_unique(data["provenance"], "example")), "Example mismatch")
         for x in scenarios.values():
@@ -184,6 +205,81 @@ class Dataset:
             )
             _require(group or info["reason"], "Unexplained empty display")
             self.by_key[k] = group
+
+        if schema["version"] == "0.3.1":
+            self._bind_lineage(data)
+
+    def _bind_lineage(self, data):
+        self.links = _unique(data["lineage"], "key")
+        self.methods = _unique(data["series"], "series_id")
+        _require(self.links.keys() == self.claims.keys(), "Missing lineage key")
+        _require({x["series_id"] for x in self.links.values()} == self.methods.keys(),
+                 "Disconnected series")
+        for key, link in self.links.items():
+            claim = self.claims[key]
+            method = self.methods[link["series_id"]]
+            _require(method["series"] == claim["series"] and link["checker"] == "0.3.1",
+                     "Wrong series or checker")
+            storage, record, fields = (link[k] for k in ("storage", "record", "fields"))
+            _require((storage, record, fields) == tuple(claim[k] for k in
+                     ("source_member", "source_key", "source_column")), "Broken source link")
+            scope = claim["reader_action"] == "scope only"
+            _require((link["status"] == "scope") == scope == (method["evidence"] == "scope only")
+                     and link["replay"] == ("none" if scope else "lookup"), "Invalid replay scope")
+            peer = claim["paired_series_key"]
+            if scope:
+                _require(claim["restriction"] and not peer and not any(
+                    claim[k] for k in ("estimate", "unit", "n", "lower", "upper")
+                ), "Invalid scope record")
+            else:
+                _require(claim["estimate"] and claim["reader_action"] == "lookup",
+                         "Missing stored estimate")
+            if peer:
+                _require(peer in self.claims and key != peer and self.links[peer]["status"] != "scope",
+                         "Unknown paired series")
+            if key.startswith("PRINT-"):
+                _require(peer == key[6:] and self.claims[peer]["paired_series_key"] == key
+                         and self.links[peer]["series_id"] != link["series_id"],
+                         "Invalid printed interval pair")
+            if storage == "results.csv":
+                _require(link["status"] == "aggregate" and key == record and record in self.values
+                         and fields == "estimate,lower,upper", "Missing scalar")
+                _require(all(self.values[key][k] == claim[k] for k in
+                             ("cohort", "n", "unit", "estimate", "lower", "upper", "display")),
+                         "Scalar disagrees with claim")
+            elif storage == "table_rows.csv":
+                match = re.fullmatch(r"cells\[(\d+)\](?: item ([12]))?", fields)
+                _require(match and link["status"] == "display" and record in self.values
+                         and self.values[record]["display"] == claim["display"], "Bad cell link")
+                cell = self.result(record)["cells"][int(match[1])]
+                if match[2]:
+                    cell = cell.split("/")[int(match[2]) - 1]
+                _match_cell(cell, claim)
+            elif storage == "displays.csv":
+                _require(scope and record in self.keys and fields == "reason", "Bad display link")
+            else:
+                _require(storage == "result_index.csv" and record == key and
+                         ((scope and fields == "restriction") or
+                          (link["status"] == "direct" and fields == "estimate,lower,upper")),
+                         "Invalid index link")
+
+    def lineage(self, key):
+        """Return only the stored evidence for one key, retaining scope-only restrictions."""
+        claim = self.claim(key)
+        link = self.links[key]
+        record = link["record"]
+        if link["storage"] == "displays.csv":
+            stored = dict(self.keys[record])
+        elif link["storage"] == "result_index.csv":
+            stored = claim.copy()
+        else:
+            stored = self.result(record)
+        return {"claim": claim, "link": dict(link), "record": stored,
+                "series": dict(self.methods[link["series_id"]])}
+
+    def claim(self, key):
+        _require(key in self.claims, "Unknown claim or unsupported edition")
+        return dict(self.claims[key])
 
     def result(self, key):
         _require(key in self.values, "Unrecognised result ID")

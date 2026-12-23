@@ -5,7 +5,10 @@ from copy import deepcopy
 
 import numpy as np
 
-from ..data.nomo_contact_sections import IndexedSections
+from ..data.nomo_contact_sections import IndexedSections, unavailable
+from ..data.nomo_contact_seams import SourceSeamSections
+from ..data.nomo_source_recovery import SurfaceCycleSections, certify_source_segments
+from ..geometry.anthropometry.engineering_wrap import RingEngine
 from ..experiments.waist01.core import canonical
 from ..geometry.anthropometry.adaptive_waist import select_adaptive
 from ..geometry.mpii_mhr_fit01.metrics import mesh
@@ -119,7 +122,7 @@ def choose(profile, state, a, c, interval, version):
     )
 
 
-def reader(vertices, faces, torso, seed):
+def reader(vertices, faces, torso, seed, *, source=False):
     """Indexed section, rejecting any ring with a supporting face outside the mask."""
     v, f = mesh(vertices, faces)
     mask = np.asarray(torso)
@@ -128,33 +131,57 @@ def reader(vertices, faces, torso, seed):
     s = np.asarray(seed, float)
     if s.shape != (3,) or not np.isfinite(s).all():
         raise ValueError("internal seed")
-    engine = IndexedSections(v, f)
+    engine = (SurfaceCycleSections if source else IndexedSections)(v, f)
 
     def read(y):
         if not math.isfinite(y):
             raise ValueError("nonfinite plane")
         p = [s[0], y, s[2]]
-        return engine.section(p, [0, 1, 0], p, mask)
+        normal = [0, 1, 0]
+        result = IndexedSections.section(engine, p, normal, p, mask)
+        if not source or result["geometry_quality"] == "VALID":
+            return result
+        if result["reason"] == "INDEXED_TARGET_RING_INCLUDES_EXCLUDED_REGION":
+            return result
+        for cls in (SourceSeamSections, SurfaceCycleSections):
+            result = cls.section(engine, p, normal, p, mask)
+            if result["geometry_quality"] == "VALID":
+                try:
+                    result["support"] = certify_source_segments(
+                        engine, result["raw_points_m"], p, normal, mask
+                    )
+                except ValueError:
+                    return unavailable("SEGMENT_SUPPORT_FAILURE")
+                break
+        return result
 
     return read
 
 
-def evaluate(vertices, faces, torso, seed, a, c, state, version, fixed_y=None):
-    """Indexed readout of the selected plane. Keep the original canonical operator separate."""
-    read = reader(vertices, faces, torso, seed)
+def evaluate(vertices, faces, torso, seed, a, c, state, version, fixed_y=None,
+             *, recover_source=False):
+    """Search unmasked source/fitted rings, then score under the final mask."""
+    if recover_source and state != "source":
+        raise ValueError("source-only diagnostic")
+    read = reader(vertices, faces, torso, seed, source=state == "source")
     if state == "canonical" and version != "prospective":
         raise ValueError(
             "use approved_t90.measure_approved_sites for historical canonical profiles"
         )
     ys, xs = levels(a, c, version == "prospective")
     profile = []
+    recovered = 0
+    search = RingEngine(vertices, faces, np.asarray(seed)[[0, 2]], reject_contact=False)
     for y, x in zip(ys, xs, strict=True):
-        r = read(y)
+        r = read(y) if state == "canonical" else search.section(y)
+        if recover_source and r["geometry_quality"] != "VALID":
+            r = read(y)
+            recovered += int(r["geometry_quality"] == "VALID")
         profile.append(
             dict(
                 world_y_m=y,
                 normalized_height=x,
-                raw_contour_cm=r["raw_contour_cm"],
+                raw_contour_cm=r.get("raw_contour_cm"),
                 quality_state="PROXY_VALID"
                 if r["geometry_quality"] == "VALID"
                 else "CONTOUR_INVALID",
@@ -175,6 +202,8 @@ def evaluate(vertices, faces, torso, seed, a, c, state, version, fixed_y=None):
     sections = {k: read(y) for k, y in sites.items()}
     out.update(
         sites_m=sites,
+        recovered_candidates=recovered,
+        source_recovery=recover_source,
         sections=sections,
         operational_valid=sections["P"]["geometry_quality"] == "VALID",
         strict_direct=not out["fallback"]

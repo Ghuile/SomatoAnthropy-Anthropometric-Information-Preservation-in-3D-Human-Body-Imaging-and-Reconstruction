@@ -144,15 +144,29 @@ def schedule(data):
 
 def girth(groups, draws=None):
     """Same source reference per site and path. Each group contains both paths and all sites in cm."""
+    with localcontext(prec=80):
+        return _girth(groups, draws)
+
+
+def _girth(groups, draws):
     prepared = []
-    for person in groups:
+    protocols = {}
+    for position, person in enumerate(groups):
         fields(person, PATHS)
         row = {}
         for path, sites in person.items():
             fields(sites, ("fixed", "own_navel"))
+            common = None
             for name, r in sites.items():
-                fields(r, ("reference", "early", "delayed"))
+                fields(r, ("reference", "early", "delayed", "position", "unit", "protocol"))
+                require(type(r["position"]) is int and r["position"] == position)
+                require(r["unit"] == "cm")
+                require(type(r["protocol"]) is str and bool(r["protocol"].strip()))
                 ref = number(r["reference"], True)
+                if common is None:
+                    common = (ref, r["protocol"])
+                require(common == (ref, r["protocol"]))
+                require(protocols.setdefault(path, r["protocol"]) == r["protocol"])
                 row[path + "." + name] = abs(number(r["early"], True) - ref) - abs(
                     number(r["delayed"], True) - ref
                 )

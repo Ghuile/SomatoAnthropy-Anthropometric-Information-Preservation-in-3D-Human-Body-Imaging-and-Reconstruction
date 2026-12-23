@@ -1,0 +1,92 @@
+{
+  "archive": "SomatoAnthropy_Aggregates.zip",
+  "bytes": 270127,
+  "members": {
+    "ACCESS.md": {
+      "bytes": 2039,
+      "sha256": "6eb31461d206ca5ce48f04ca8c1ce032eb414c379f21c3858a91f4ec8d7586c0"
+    },
+    "CITATION.cff": {
+      "bytes": 559,
+      "sha256": "6ec7f7a5d1055acf467239beb07b6aac9ef6ee250420aac185d48e031b2f5cbf"
+    },
+    "DICTIONARY.md": {
+      "bytes": 5763,
+      "sha256": "1bb2de7e8a3193e3b50efcc5830e63dabde8324a8b22855e2a9af3e81b77c7c5"
+    },
+    "LINEAGE.md": {
+      "bytes": 4678,
+      "sha256": "ec167be0029dab62e15d6481988e47a88bcc3ef4526fad6a8f535f177c955430"
+    },
+    "MANIFEST.sha256": {
+      "bytes": 1590,
+      "sha256": "0d8af8d16da77b9357a865c814b4460667368f6ca4d248958d968798b57ff0cf"
+    },
+    "README.md": {
+      "bytes": 9397,
+      "sha256": "527e6931cbaf160c467a9704a5484b56fcc62504eaafc766d35898de2743b6b8"
+    },
+    "TERMS.md": {
+      "bytes": 1147,
+      "sha256": "e0256d5b47922c1435c59e59d3fc93eb155f286c79c1ac80fce842a4d5a79383"
+    },
+    "coverage.csv": {
+      "bytes": 6387,
+      "sha256": "6d5d20d3b53b9db2c6f54de440bf86fa45440c9a72e92f1782ba1e092de3db3a"
+    },
+    "display_index.csv": {
+      "bytes": 10924,
+      "sha256": "b5075526110e584414302bfc07c342608e8978b0a6573166ce9dde98b3ef92d6"
+    },
+    "display_rows.csv": {
+      "bytes": 298731,
+      "sha256": "1ff34ced8deeb45bf3b95f405538953217912e56b5c32f8504636e078690bea3"
+    },
+    "displays.csv": {
+      "bytes": 7934,
+      "sha256": "aaf3bc33d7229dd7dadea650fb173065b610b1f86f05651ca249b51be220d7db"
+    },
+    "effects.csv": {
+      "bytes": 191,
+      "sha256": "6b6241ac8ca9e923730d3ca772247cc791f1fdd0f6255251d51e7dc5b13c06af"
+    },
+    "lineage.csv": {
+      "bytes": 411784,
+      "sha256": "3029d7a5a0742ceb2005929e4529bb3522dffb76d297c152b40c26f1f5b98520"
+    },
+    "methods.csv": {
+      "bytes": 1007,
+      "sha256": "05ac0f533beff098ee7984a22c844e840e89fef0219079fc7bfcc3043542edb7"
+    },
+    "provenance.csv": {
+      "bytes": 369,
+      "sha256": "c620994a6c11e6544f047957611100280ea21ad7a16c3546e76a46ad5f076864"
+    },
+    "result_index.csv": {
+      "bytes": 1716783,
+      "sha256": "ee20f2434e26ae83b6bf65a116f7cab84c510ad05f7f481b63cb9d1bb56ddc04"
+    },
+    "results.csv": {
+      "bytes": 1151930,
+      "sha256": "b159e327aadc3d8c6cde615ccf671edf92a1f2d19a278752cd7d72290e1b4ae5"
+    },
+    "schema.json": {
+      "bytes": 3223,
+      "sha256": "605b0bdedec393117eefdfac9ebcaccfed5e0910681d60414bb63d7d74027089"
+    },
+    "series.csv": {
+      "bytes": 15691,
+      "sha256": "078091585069e759fb1f9439697c4dbe4136dad6e045671eb71d55f7955fcfeb"
+    },
+    "supplementary_index.csv": {
+      "bytes": 3030,
+      "sha256": "b0c78b156ff6bc86f1736a6aea6359bd051d356b1c991249eb0eb2d37dc622de"
+    },
+    "table_rows.csv": {
+      "bytes": 51796,
+      "sha256": "197e06883317486ecda91ca73f1ae072ad769bc863dee42efcf5b394ac9275ba"
+    }
+  },
+  "sha256": "8cd2e121b7a16d8d0652a8cea58df7d65c0a6800ba54f23924818638a190c930",
+  "version": "0.3.1"
+}

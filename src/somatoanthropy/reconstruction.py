@@ -64,6 +64,30 @@ def native_forward(model: Any, controls: dict[str, Any]) -> tuple[Any, Any]:
     return vertices[0].numpy(), skeleton[0].numpy()
 
 
+def working_vertices(native_cm, scale, translation_m, state, *, stored_m=None):
+    """Y-up native centimetres to working metres. T90 has no fitted translation."""
+    v = np.asarray(native_cm, dtype=float)
+    t = np.asarray(translation_m, dtype=float)
+    if (v.ndim != 2 or v.shape[1] != 3 or not len(v) or not np.isfinite(v).all()
+            or t.shape != (3,) or not np.isfinite(t).all()
+            or type(scale) not in (int, float) or not np.isfinite(scale) or scale <= 0
+            or state not in ("fitted", "canonical")):
+        raise ValueError("Expected finite Y-up vertices, positive isotropic scale and 3-vector")
+    out = v * 0.01 * scale
+    if state == "fitted":
+        out += t
+    else:
+        out[:, 1] -= out[:, 1].min()
+    if not np.isfinite(out).all():
+        raise ValueError("Nonfinite working vertices")
+    if stored_m is not None:
+        ref = np.asarray(stored_m, dtype=float)
+        if (ref.shape != out.shape or not np.isfinite(ref).all()
+                or not np.allclose(out, ref, atol=1e-6, rtol=0)):
+            raise ValueError("Stored vertices differ in working metres")
+    return out
+
+
 def clad_api(pins: dict[str, str]) -> tuple[Any, ...]:
     """Verify the installed upstream bytes before exposing the tested B1 API."""
     package = importlib.import_module("clad_body")

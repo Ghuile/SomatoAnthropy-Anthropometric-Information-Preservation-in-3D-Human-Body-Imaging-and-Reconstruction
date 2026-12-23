@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+Adds indexed result lookup and lineage, extended delayed continuation tests, matched grid and girth validation, separate search and scoring, source contour recovery, root-relative WAIST-01 inputs and an explicit transform check. The reader accepts the v0.3.0 and v0.3.1 data editions using separate inventories. The workflow checks invented fixtures and verifies the linked data edition independently. See [the capabilities](docs/capabilities.csv) for coverage and limitations.
+
 ## 0.3.0
 
 Adds the version-matched aggregate reader, an invented geometry example, linked analysis functions and licensed-input adapters. The current workflow runs the invented test suite. Historical result archives and their builders remain outside the versioned software package. See [licence scope](docs/licensing.md) for project and third-party terms.

@@ -60,10 +60,10 @@ def saved_waist(c, r, a, masks, atlas):
         d = c.read(p)
     else:
         folder = Path(r["mesh"]).parent
-        p = folder / "measurement_details.json"
-        if not p.exists():
-            p = folder / "measurement-details.json"
-        d = c.read(p)
+        try:
+            d = c.read(folder / "measurement_details.json")
+        except FileNotFoundError:
+            d = c.read(folder / "measurement-details.json")
     q = d["waist"]
     profile = q.get("search_profile")
     if profile:
@@ -175,9 +175,9 @@ def one(c, r, api, atlas, masks):
     return dict(
         base,
         mesh_path=r["mesh"],
-        mesh_sha256=sha(r["mesh"]),
+        mesh_sha256=sha(c.pin(r["mesh"])),
         parameter_path=r["parameter_path"],
-        parameter_sha256=sha(r["parameter_path"]) if r["parameter_path"] else None,
+        parameter_sha256=sha(c.pin(r["parameter_path"])) if r["parameter_path"] else None,
         geometry=dict(
             vertices=len(v),
             faces=len(f),

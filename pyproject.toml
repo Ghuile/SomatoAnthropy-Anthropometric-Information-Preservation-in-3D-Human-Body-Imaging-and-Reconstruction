@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "somatoanthropy"
-version = "0.3.0"
+version = "0.3.1"
 description = "Research methods and aggregate verification for SomatoAnthropy"
 readme = "README.md"
 license = "MIT"
@@ -20,7 +20,7 @@ native = ["torch==2.8.0", "h5py==3.15.1"]
 where = ["src"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests/test_revision.py", "tests/test_examples.py", "tests/test_precision.py"]
+testpaths = ["tests/test_revision.py", "tests/test_examples.py", "tests/test_precision.py", "tests/test_patch.py", "tests/test_native_toy.py", "tests/test_lineage.py"]
 addopts = "--import-mode=importlib -ra -p no:cacheprovider"
 markers = ["native: invented differentiable fixture requiring optional torch"]
 
@@ -36,4 +36,4 @@ ignore = ["F401"]
 "src/somatoanthropy/experiments/e2/core.py" = ["E741"]
 
 [tool.setuptools.package-data]
-"somatoanthropy.revision" = ["binding.json", "NOMO_measurement_protocols.md"]
+"somatoanthropy.revision" = ["binding.json", "binding031.json", "NOMO_measurement_protocols.md"]
