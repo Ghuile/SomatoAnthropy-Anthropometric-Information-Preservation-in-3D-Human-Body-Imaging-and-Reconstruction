@@ -1,154 +1,160 @@
 # SomatoAnthropy
 
-**Preservation of Digital Anthropometric Information in 3D Human Body Reconstruction**
+**Does a closer fit mean two 3D models will agree better in a new pose?**
 
-## Companion edition v0.4.0
+We compared two 3D reconstructions of each of 146 people. Adjusting body regions separately brought each model closer to its source than resizing the whole body by a single scale factor. Yet when we moved both models into the same arms-out pose, they disagreed more.
 
-In 146 participants, regional adjustment reduced mean fitted surface distance by 0.54 mm on SMPL-NICP and 0.53 mm on CAESAR-NICP relative to global scaling. After transfer to the arms-out pose, mean cross-path disagreement increased by 3.27 mm (exploratory 95% interval 2.51 to 4.15 mm). The [evidence guide](https://huggingface.co/datasets/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3DHumanBody-Imaging-and-Reconstruction/blob/v0.4.0/evidence/v0.4.0/README.md) traces this Table 3 result, the Table 6 schedule changes and the Table 14 waist comparison. The [methods guide](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/blob/v0.4.0/methods/v0.4.0/README.md) gives three invented examples and checks on rounded aggregate values.
+![Table 3 in 146 people. With regional adjustment versus global scaling, mean surface distance fell by 0.54 mm on SMPL-NICP and 0.53 mm on CAESAR-NICP. After transfer, mean floor-aligned disagreement rose by 3.27 mm, with an exploratory 95% interval of 2.51 to 4.15 mm.](docs/images/comparison.png)
 
-Download [software_addendum.zip](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/releases/download/v0.4.0/software_addendum.zip) and [data_addendum.zip](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/releases/download/v0.4.0/data_addendum.zip) from the [v0.4.0 release](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/releases/tag/v0.4.0). **Keep the original [SomatoAnthropy_Aggregates.zip](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/releases/download/v0.3.1.post1/SomatoAnthropy_Aggregates.zip) intact.** This is the 0.3.1 archive. The [reader wheel](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/releases/download/v0.3.1.post1/somatoanthropy-0.3.1.post1-py3-none-any.whl) and [source ZIP](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/releases/download/v0.3.1.post1/SomatoAnthropy_Reproducibility.zip) remain at 0.3.1.post1. Match the names, lengths and SHA-256 digests to [PAIR.csv](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/blob/v0.4.0/checksums/v0.4.0/PAIR.csv) before running code. The automatically generated source archives contain a different selection of files.
+[Understand the result](#understand-the-result) · [Try an example](#try-an-example) · [Check published values](#check-published-values) · [Cite the project](#cite-the-project)
 
-Extract the software addition to an empty directory called methods and the data addition to evidence. Keep the original software_addendum.zip as well. With Python 3.11, run these commands from the directory containing the two folders and ZIPs.
+## Understand the result
 
-~~~text
+Imagine placing the two models of one person on the same floor and superimposing them. How far apart are the matching points on their surfaces? We measured those gaps using the root mean square (RMS) distance.
+
+The **3.27 mm** in Table 3 is the increase in average disagreement when we changed the fitting method. It tells us how the two reconstructions compare with each other. It cannot tell us which one is closer to the person's physical measurements.
+
+[Open Table 3 as plain text](https://huggingface.co/datasets/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3DHumanBody-Imaging-and-Reconstruction/raw/v0.4.0/releases/v0.3.1/table_rows.csv) and search for `T-expanded-1-03`. The first comparison is `3.27 [2.51, 4.15]` mm. The two preceding rows give the surface distances. [Explore the dataset on Hugging Face](https://huggingface.co/datasets/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3DHumanBody-Imaging-and-Reconstruction).
+
+### From scan to measurement
+
+![From scan to measurement. Fit the SMPL-NICP and CAESAR-NICP registrations, move both models into the same arms-out pose, then compare measurements such as waist circumference and vertical extent.](docs/images/measurement.png)
+
+The two paths, SMPL-NICP and CAESAR-NICP, use different ways of matching a body surface to a common set of points. Putting both models into the same pose lets us compare their shapes and measurements. The drawings are schematic.
+
+## Try an example
+
+**Start here if you want to run the code.** You'll need Python 3.11, one small ZIP and no extra packages. Three invented cases let you practise the calculation without any participant scans.
+
+### 1. Get the example
+
+Create a folder called `SomatoDemo`. Save [software_addendum.zip](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/releases/download/v0.4.0/software_addendum.zip) there. Choose this named file from the [v0.4.0 release](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/releases/tag/v0.4.0). The automatically generated source archives contain different files.
+
+Open a terminal in `SomatoDemo`. On Windows, open the folder in File Explorer, type `powershell` in the address bar and press Enter. On macOS or Linux, open Terminal, type `cd `, drag the folder into the window and press Enter.
+
+### 2. Check and extract the ZIP
+
+Compare the full SHA-256 in your terminal with the row for that filename in [PAIR.csv](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/blob/v0.4.0/checksums/v0.4.0/PAIR.csv). Letter case does not matter. If a digest differs, stop and download the named asset again.
+
+| System | Command in the download folder |
+| --- | --- |
+| Windows PowerShell | `Get-FileHash *.zip -Algorithm SHA256` |
+| macOS | `shasum -a 256 *.zip` |
+| Linux | `sha256sum *.zip` |
+
+Keep the ZIP. Extract **all** its contents into a folder called `methods`. You should see `SomatoDemo/methods/somato_methods.py`.
+
+### 3. Run the example
+
+Stay in `SomatoDemo`, one level above `methods`. First check which Python version you have.
+
+```shell
+python --version
+```
+
+Look for Python 3.11.x. If your system uses a different launcher, replace `python` with `py -3.11` on Windows or `python3.11` on macOS or Linux. Then run the example.
+
+```shell
+python -I -B -S methods/somato_methods.py fixture 3
+```
+
+### 4. Read your result
+
+Look for these two fields in the output.
+
+| Field | Expected value | Meaning |
+| --- | --- | --- |
+| `origin` | `invented` | Three fictional cases |
+| `pair.floor_rms.NINE-SCALE` | `2.000000000` | Average disagreement increased by 2 mm |
+
+`NINE` adjusts body regions separately. `SCALE` changes the whole body by a single factor. The example uses different inputs from the study, so **+2 mm** is the expected result here.
+
+<details>
+<summary><strong>Trouble running the example?</strong></summary>
+
+- **Python cannot find the file.** Check that you opened the terminal in `SomatoDemo`. If extraction created an extra folder inside `methods`, move the entire set of extracted files up one level.
+- **An invented input is missing.** Extract the whole software ZIP again into a new, empty folder. Keep the JSON files beside the script.
+- **The numbers look unfamiliar.** Check for `"table": "3"` and `"origin": "invented"`. The example prints several measurements together.
+
+</details>
+
+## Check published values
+
+![Run an example with invented cases, look up published estimates or check arithmetic. Repeating the participant analysis requires restricted data, code and resampling records.](docs/images/reproducibility.png)
+
+Choose how far you want to go. The next two steps use only the Python standard library. Keep working in `SomatoDemo`.
+
+### 1. Check the arithmetic
+
+Download [SomatoAnthropy_Aggregates.zip](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/releases/download/v0.3.1.post1/SomatoAnthropy_Aggregates.zip) into `SomatoDemo`. Check its digest using the same command as above. Keep the original filename and **leave the ZIP closed**. The aggregate data are v0.3.1 and the example code is v0.4.0.
+
+```shell
+python -I -B -S methods/somato_methods.py aggregate 3 --data SomatoAnthropy_Aggregates.zip
+```
+
+Look for **`"passed": true`**. This checks 14 calculations against 28 targets. One comparison uses the published rounded means, **6.694 − 3.425 = 3.269 mm**. The printed estimate is **3.27 mm**. The two series have distinct intervals.
+
+### 2. Look up the printed result
+
+Save [data_addendum.zip](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/releases/download/v0.4.0/data_addendum.zip) beside the other ZIPs. Check its digest and extract all its contents into `evidence`. Keep both `software_addendum.zip` and `SomatoAnthropy_Aggregates.zip` intact.
+
+```text
+SomatoDemo/
+  software_addendum.zip
+  SomatoAnthropy_Aggregates.zip
+  data_addendum.zip
+  methods/
+    somato_methods.py
+    ...other extracted files
+  evidence/
+    validate.py
+    ...other extracted files
+```
+
+Run this as one line from `SomatoDemo`.
+
+```shell
+python -I -B -S evidence/validate.py --data SomatoAnthropy_Aggregates.zip --software software_addendum.zip --key PRINT-FSV-W8S-02323
+```
+
+Look for `destination` = `Table 3`, `n` = `146`, `estimate` = `3.27`, `lower` = `2.51` and `upper` = `4.15`. The command retrieves a published interval and a record of the independent checks. Recalculating that interval requires restricted observations and resampling information.
+
+### 3. Try a different question
+
+<details>
+<summary><strong>What changed when regional adjustment started earlier?</strong></summary>
+
+Run the invented Table 6 example first, then check arithmetic on the study averages.
+
+```shell
 python -I -B -S methods/somato_methods.py fixture 6
 python -I -B -S methods/somato_methods.py aggregate 6 --data SomatoAnthropy_Aggregates.zip
-python -I -B -S evidence/validate.py --data SomatoAnthropy_Aggregates.zip --software software_addendum.zip --key FST-W8S-00195
-~~~
-
-The invented SMPL interaction is −3 mm. For Table 6, the rounded study levels give −6.266 mm and the stored interaction is −6.265 mm. The difference is consistent with rounding. The independent_check field describes the study check. Individual records and ordered draws remain restricted, so these public commands do not recalculate intervals.
-
-See the [software terms](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/blob/v0.4.0/methods/v0.4.0/TERMS.md) and [data terms](https://huggingface.co/datasets/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3DHumanBody-Imaging-and-Reconstruction/blob/v0.4.0/evidence/v0.4.0/TERMS.md). Cite the companion edition and the original versions used.
-
-## Original reader and numerical package
-
-Version 0.3.1.post1 provides a reader for published aggregate results, executable checks on invented inputs and analysis components for separately authorised data. The reader can verify stored estimates and trace their sources. Repeating the participant analyses requires additional inputs. See [the capability table](docs/capabilities.csv) for the limits of each route.
-
-## Choose the files
-
-Download `SomatoAnthropy_Reproducibility.zip` and `SomatoAnthropy_Aggregates.zip` from [the v0.3.1.post1 release](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/releases/tag/v0.3.1.post1). Use the named assets and retain their filenames. The automatically generated source archives contain a different selection of files. For the reader alone, the wheel `somatoanthropy-0.3.1.post1-py3-none-any.whl` can replace the software ZIP. The [Hugging Face edition](https://huggingface.co/datasets/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3DHumanBody-Imaging-and-Reconstruction/tree/8e730d3f93207f6567f8f4bd2f0db6f00b06da0a/releases/v0.3.1) contains the same 21 data files unpacked.
-
-## Quick check without numerical dependencies
-
-Create a Python 3.11–3.13 virtual environment with `python -m venv .venv`. Activate it with `.\.venv\Scripts\Activate.ps1` on Windows PowerShell or `. .venv/bin/activate` on POSIX. With the wheel and data ZIP in the current directory, run
-
-```text
-python -m pip install --no-index --no-deps ./somatoanthropy-0.3.1.post1-py3-none-any.whl
-python -m somatoanthropy --data SomatoAnthropy_Aggregates.zip check
-python -m somatoanthropy --data SomatoAnthropy_Aggregates.zip result FST-W8S-00195
 ```
 
-Expect 3,699 scalar results and 3,916 indexed keys. The schedule result is −6.265 mm [−10.928, −2.010]. This minimal installation deliberately omits the numerical dependencies listed in package metadata. A `pip check` in this environment will report those missing packages. Use the full installation below for numerical tests.
+The invented SMPL interaction is −3 mm. The aggregate command returns `"passed": true`. For the SMPL path, subtracting the SCALE change from the NINE change gives −6.266 mm from rounded means. The stored interaction is −6.265 mm. The 0.001 mm difference is consistent with rounding.
 
-## Install the numerical package in a fresh environment
+The study compared 20 people. Starting earlier also changed how many updates were active and how later samples were drawn, so the comparison cannot isolate timing alone.
 
-Version 0.3.1.post1 declares NetworkX for the Trimesh contour calculation in the invented example. The aggregate data remain at v0.3.1. If using the [original v0.3.1 software](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/releases/tag/v0.3.1), run `python -m pip install networkx==3.6.1` alongside the numerical installation. For that original source ZIP offline, use `python -m pip install --no-index -f ../wheelhouse networkx==3.6.1 .` with the NetworkX wheel included. Reading the tables alone does not require NetworkX.
+</details>
 
-Use Python 3.11 for the tested numerical route. Extract the software ZIP into a new directory, leave the data ZIP beside it and work in the directory containing `pyproject.toml`. The remaining commands assume this layout. Create a virtual environment with `python -m venv .venv`. Activate it with `.\.venv\Scripts\Activate.ps1` on Windows PowerShell or `. .venv/bin/activate` on POSIX. Choose one installation route.
+## Further reading
 
-For a normal source installation with dependency resolution use
+| If you want to… | Start here |
+| --- | --- |
+| Find the evidence for Tables 3, 6 or 14 | [Data guide](https://huggingface.co/datasets/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3DHumanBody-Imaging-and-Reconstruction/blob/v0.4.0/evidence/v0.4.0/README.md) · [Worked calculations](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/blob/v0.4.0/methods/v0.4.0/README.md) |
+| Install the optional v0.3.1.post1 reader | [Reader setup and numerical installation](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/blob/v0.4.0/README.md#original-reader-and-numerical-package) |
+| Run the full tests or rebuild a distribution | [Tests and build instructions](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/blob/v0.4.0/README.md#check-the-implementation) |
+| Understand which operations are possible | [Capabilities](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/blob/v0.4.0/docs/capabilities.csv) · [Access to licensed inputs](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/blob/v0.4.0/docs/acquisition.md) |
+| Find older versions | [Release history](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/releases) · [Historical compatibility](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/blob/v0.4.0/README.md#access-and-history) |
 
-```text
-python -m pip install .
-```
+Participant records, licensed meshes, ordered resamples and the SMPL-X fitter are outside these downloads. The public examples do not run a body fit.
 
-For offline use, first prepare a platform-matched wheelhouse containing setuptools 82.0.1 and the pinned NumPy, SciPy, trimesh, NetworkX and PyYAML builds in `pyproject.toml`, including dependencies. Install from the local source with
+## Cite the project
 
-```text
-python -m pip install --no-index --find-links ../wheelhouse .
-```
+Vasileios Nikolaou, Daqing Chen and Perry Xiao. *SomatoAnthropy: Preservation of Digital Anthropometric Information in 3D Human Body Reconstruction.*
 
-An already built local wheel can replace the final dot. Use `../somatoanthropy-0.3.1.post1-py3-none-any.whl` if it is beside the extracted folder. The reader itself needs only the Python standard library. For a reader-only environment, `python -m pip install --no-index --no-deps ../somatoanthropy-0.3.1.post1-py3-none-any.whl` skips numerical dependencies. The example and numerical tests need the full installation.
+Cite [software v0.4.0](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/blob/v0.4.0/CITATION.cff) and [data companion v0.4.0](https://huggingface.co/datasets/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3DHumanBody-Imaging-and-Reconstruction/blob/v0.4.0/CITATION.cff), plus the versions you used of the reader (v0.3.1.post1) and aggregate data (v0.3.1).
 
-## Read a result
+MIT covers the designated project software. CC BY 4.0 covers the designated documentation, examples and summaries. Third-party data, models and other assets retain their own terms. Research clearance does not grant access to those inputs.
 
-```text
-python -m somatoanthropy --data ../SomatoAnthropy_Aggregates.zip check
-python -m somatoanthropy --data ../SomatoAnthropy_Aggregates.zip display tab:schedule
-python -m somatoanthropy --data ../SomatoAnthropy_Aggregates.zip result FST-W8S-00195
-python -m somatoanthropy --data ../SomatoAnthropy_Aggregates.zip result T-modelsupp-1-01
-```
-
-Both the v0.3.0 and v0.3.1 data ZIPs support these commands. Use one edition at a time, keeping its original filename. An exact extracted data directory also works. The software authenticates the complete packaged inventory before parsing any row. The schedule display gives the Table 6 comparisons. On the 20-person SMPL path, the early-minus-delayed change in the NINE-minus-SCALE contrast in canonical mean absolute error was −6.265 mm [−10.928, −2.010]. This is an interaction. The final command retrieves the first panel’s CAESAR-NICP comparison of MHR and SMPL-X, including the fitted surface contrast of −0.546 mm [−0.700, −0.385].
-
-For the v0.3.1 archive only, inspect the reported interval, a historical fixed source group and a strict-reference sensitivity with
-
-```text
-python -m somatoanthropy --data ../SomatoAnthropy_Aggregates.zip claim PRINT-FSV-W8S-02231
-python -m somatoanthropy --data ../SomatoAnthropy_Aggregates.zip claim FIX-SMPL-fallback-T90-F3-F0
-python -m somatoanthropy --data ../SomatoAnthropy_Aggregates.zip claim O-Fitted-all-WP3-strict-matched_diagnostic
-```
-
-Expect −0.54 mm [−0.58, −0.50], +1.027 cm [+0.345, +1.851] and −1.979 cm [−2.726, −1.278], respectively. A printed result and a later scalar can have different interval identities. These commands return saved summaries. No fitting or resampling takes place.
-
-## Trace a stored result
-
-Use the v0.3.1 data archive for these commands.
-
-```text
-python -m somatoanthropy --data ../SomatoAnthropy_Aggregates.zip lineage PRINT-FSV-W8S-02231
-python -m somatoanthropy --data ../SomatoAnthropy_Aggregates.zip lineage FSV-W8S-02231
-python -m somatoanthropy --data ../SomatoAnthropy_Aggregates.zip lineage ATLAS
-```
-
-Each response joins the indexed claim to its stored record and method family. Read the print interval from cell 2 of T-expanded-1-01, counting from zero. The linked scalar uses a different interval series. ATLAS describes scope only. See LINEAGE.md in the data ZIP for the 3,916 keys and the limits of execution attribution. The checking version identifies this reader. Repeating the original analyses would also require the appropriate inputs and implementation.
-
-The [capability table](docs/capabilities.csv) describes 30 checks and limitations. For D, use `display text:HBW` for ten HBW families, including fitted surface change at SCI-WP1-outcomes-00082 and T90 extent MAE change at SCI-WP1-outcomes-00090. For G, use `display text:history` and select the six records with experiment G. Phase A uses `display tab:expanded` for the delayed comparison in 146 NOMO people.
-
-## Check the implementation
-
-Install pytest 9.1.1 before running the tests. The differentiable fixture needs CPU torch 2.8.0 and skips if torch is absent. For a connected x86-64 Linux environment with Python 3.11, the extra installation commands are
-
-```text
-python -m pip install pytest==9.1.1
-python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0+cpu
-```
-
-Use one CPU thread. Set `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS` and `NUMEXPR_NUM_THREADS` to 1 before starting Python. When offline, include the test wheels and their dependencies in the wheelhouse and install them with `--no-index --find-links ../wheelhouse`.
-
-```text
-python -m somatoanthropy example
-python -m pytest -q
-```
-
-The example reports four invented groups with two paths each and a deliberately invalid `NO_INTERSECTION` section. The full test run includes 33 checks. Review the skip summary if the differentiable fixture did not run. [Methods and limitations](docs/revised_methods.md), [capabilities](docs/capabilities.csv), [runtime notes](environment/README.md) and the [licensed input guide](docs/reproducibility.md) distinguish tested components from saved results and external workflows.
-
-The software ZIP includes tests with an invented archive pair. The following separate check uses a real archive with the installed reader. It checks the edition, support, interval identity, selected study results and restrictions on lookup.
-
-```text
-python -I -B tools/verify_pair.py ../SomatoAnthropy_Aggregates.zip --edition 0.3.1
-```
-
-To verify the same edition directly from Hugging Face, use the explicit online option. It fetches the 21 pinned files without a token, checks their lengths and SHA-256 hashes and uses a temporary directory. Local pair verification works offline after installation.
-
-```text
-python -I -B tools/verify_pair.py --hub --edition 0.3.1
-```
-
-For the earlier data archive, keep a separate directory and use `python -I -B tools/verify_pair.py ../v0.3.0/SomatoAnthropy_Aggregates.zip --edition 0.3.0`. The 0.3.1.post1 reader supports both editions. The original 0.3.0 reader supports only its matching data.
-
-## Rebuild the software distribution
-
-Start from the v0.3.1.post1 checkout or a clean extraction of the software ZIP. Run `python -I -B tools/package_archive.py ../rebuilt.zip` with a fresh output path. The builder uses a fixed member list, normalised ZIP metadata and a SHA-256 inventory. Compare member checksums across runtimes because compression can differ.
-
-Build the wheel from a fresh extraction of the 172-member software ZIP. A direct build from the entire repository also collects historical modules `aggregate.py` and `claims.py` outside this distribution. In a Python 3.11 environment with setuptools 82.0.1 installed, set `SOURCE_DATE_EPOCH` to `1797984000` and run
-
-```text
-python -m pip wheel --no-index --no-deps --no-build-isolation --wheel-dir ../rebuilt-wheel .
-```
-
-The workflow tests invented inputs on Python 3.11, 3.12 and 3.13. Pushes to `main` and manual runs also rebuild the software archive twice and verify the pinned Hub edition with the installed reader. Consult the workflow run for the outcome of each job.
-
-## Access and history
-
-London South Bank University confirmed that using the datasets in this research did not require separate ethics committee review. The study used existing records without participant recruitment or contact. Research clearance grants no rights to redistribute the inputs. Obtain each external dataset and model under its provider’s own agreement. See [acquisition](docs/acquisition.md), [dataset interfaces](docs/datasets.md) and the [protocol note](docs/NOMO_measurement_protocols.md).
-
-For v0.3.0 see [the archived software](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/tree/d06408f85f5231c8e1be6684e247538516479303), [the matching aggregate dataset](https://huggingface.co/datasets/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3DHumanBody-Imaging-and-Reconstruction/tree/1340d63d72c5499c8b27d991625989923031e960/releases/v0.3.0), and [the software and aggregate ZIPs](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/releases/tag/v0.3.0).
-
-Use the exact [v0.2.1 code](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/tree/52318dc082d7b6c6f0f7177a2c9a24793c2297a7) and [data package](https://huggingface.co/datasets/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3DHumanBody-Imaging-and-Reconstruction/tree/61a5348ef138a29dd301b473d6c602219afc53a6/releases/v0.2.1/) for their original documentation, test environment and numbering. The earlier v0.2.0 archive and tag differ. Use the corrected historical edition for comparison.
-
-## Citation and reuse
-
-See [CITATION.cff](CITATION.cff) for the software authors and version. Project-owned software, tests and configuration use the [MIT License](LICENSE). Project-owned documentation and original illustrations use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Attribute the authors, link the licence and identify changes when reusing CC BY material. Eligible original statistical summaries follow the scope in the data package's `TERMS.md`.
-
-See [NOTICE](NOTICE) for the boundaries of these grants and the [MHR software](third_party/MHR-code-Apache-2.0.txt), [MHR assets](third_party/MHR-assets-Apache-2.0.txt) and [clad-body](third_party/clad-body-Apache-2.0.txt) notices. Obtain research inputs independently under the applicable provider terms. Neither project licence confers access to those inputs, restricted derivatives or individual records.
+[Software terms](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/blob/v0.4.0/methods/v0.4.0/TERMS.md) · [Data terms](https://huggingface.co/datasets/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3DHumanBody-Imaging-and-Reconstruction/blob/v0.4.0/evidence/v0.4.0/TERMS.md) · [Software notices](https://github.com/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3D-Human-Body-Imaging-and-Reconstruction/blob/v0.4.0/NOTICE) · [Data licences](https://huggingface.co/datasets/Ghuile/SomatoAnthropy-Anthropometric-Information-Preservation-in-3DHumanBody-Imaging-and-Reconstruction/blob/v0.4.0/LICENSE_STATUS.md)
